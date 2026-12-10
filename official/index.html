@@ -2368,32 +2368,30 @@ function ncSprites(){if(NSPR)return NSPR;const T=(f)=>{const c=mk(NBW,NTH+1),x=c
   rtop:T(x=>{rc(x,OL,0,0,NBW,NTH+1);rc(x,'#9aa3b8',1,1,NBW-2,NTH);for(let i=4;i<NBW-2;i+=6)rc(x,'#828ba0',i,3,2,NTH-4);rc(x,'#c3cadb',1,1,NBW-2,1);rc(x,'#7d8699',1,NTH-1,NBW-2,1)}),
   rfront:Fr(x=>{rc(x,OL,0,0,NBW,NFH+1);rc(x,'#2f3440',1,0,NBW-2,NFH);rc(x,'#454b58',1,0,NBW-2,1);for(let y=3;y<NFH-2;y+=4){rc(x,'#3d4350',3,y,NBW-6,2);rc(x,'#5fe07a',NBW-7,y,2,1)}rc(x,'#ffd36b',5,3,2,1);rc(x,'#252a33',NBW-3,1,2,NFH-1);x.fillStyle='rgba(20,12,30,.28)';x.fillRect(1,NFH-6,NBW-2,6);x.fillStyle='rgba(20,12,30,.14)';x.fillRect(1,NFH-10,NBW-2,4)}),
   btop:T(x=>{rc(x,OL,0,0,NBW,NTH+1);rc(x,'#c9a46a',1,1,NBW-2,NTH);rc(x,'#dcb97e',1,1,NBW-2,1);rc(x,'#e8d6a0',13,1,6,NTH);rc(x,'#a8814b',1,NTH/2|0,NBW-2,1)}),
-  bfront:Fr(x=>{rc(x,OL,0,0,NBW,NFH+1);rc(x,'#a8814b',1,0,NBW-2,NFH);rc(x,'#bf9659',1,0,NBW-2,2);rc(x,'#f4efe6',8,5,16,8);rc(x,'#1c1424',13,16,6,3);rc(x,'#8a6a3a',NBW-3,1,2,NFH-1);rc(x,'#8a6a3a',1,NFH-3,NBW-2,2)}),
+  bfront:Fr(x=>{rc(x,OL,0,0,NBW,NFH+1);rc(x,'#a8814b',1,0,NBW-2,NFH);rc(x,'#bf9659',1,0,NBW-2,2);rc(x,'#f4efe6',2,4,NBW-4,8);rc(x,'#d9cfb8',2,11,NBW-4,1);rc(x,'#1c1424',12,15,8,3);rc(x,'#6b4a26',12,18,8,1);rc(x,'#8a6a3a',NBW-2,1,1,NFH-1);rc(x,'#8a6a3a',1,NFH-3,NBW-2,2)}),
   ktop:T(x=>{rc(x,OL,0,0,NBW,NTH+1);rc(x,'#c8915a',1,1,NBW-2,NTH);rc(x,'#dba36a',1,1,NBW-2,1);for(let i=3;i<NBW-3;i+=7)rc(x,'#a8743f',i,3,5,1);rc(x,'#5a3a22',10,4,1,5);rc(x,'#5a3a22',11,8,4,1)}),
   kfront:Fr(x=>{rc(x,OL,0,0,NBW,NFH+1);rc(x,'#8a5a35',1,0,NBW-2,NFH);rc(x,'#a8743f',1,0,NBW-2,2);rc(x,'#6b4428',3,4,NBW-6,8);rc(x,'#5a3a22',3,13,3,NFH-13);rc(x,'#5a3a22',NBW-6,13,3,NFH-13);rc(x,'#3a2416',7,13,NBW-14,NFH-14);rc(x,'#1c1424',14,3,1,7);rc(x,'#1c1424',15,9,3,1);rc(x,'#1c1424',18,9,1,4)}),
   stop:T(x=>{rc(x,OL,0,0,NBW,NTH+1);rc(x,'#6d7392',0,1,NBW,NTH);for(let i=0;i<14;i++)rc(x,'#7d84a5',(i*11)%NBW,1+(i*5)%NTH,1,1);rc(x,'#858caf',0,1,NBW,1)}),
   sfront:Fr(x=>{rc(x,OL,0,0,NBW,NFH+1);rc(x,'#3e4257',0,0,NBW,NFH);rc(x,'#c9a24a',0,1,NBW,1);rc(x,'#2e3144',0,4,NBW,NFH-4);for(let i=0;i<NBW;i+=8)rc(x,'#26293a',i,6,1,NFH-8)})};
+ for(const k of['cfront','chole','cbroke']){const x=NSPR[k].getContext('2d');rc(x,'#4a4f5c',1,NFH-4,6,4);rc(x,'#4a4f5c',NBW-7,NFH-4,6,4);rc(x,'#9aa3b8',2,NFH-3,4,1);rc(x,'#9aa3b8',NBW-6,NFH-3,4,1);rc(x,'#1c1424',3,NFH-2,1,1);rc(x,'#1c1424',NBW-4,NFH-2,1,1)}
  return NSPR}
 const NC_FLOORS=[
 {d:4,h:2,L:[
  [".......",".......","RRRRRRR","RRRRRRR"],
  [".......",".......",".......",".R....."]]},
-{d:4,h:2,L:[
- [".......",".......","RRRCRRR","RRRRRRR"],
- [".......",".......","RRRCRRR","RRRRRRR"]]},
-{d:5,h:3,L:[
- [".......",".......",".......","RRRCRRR","RRRRRRR"],
- [".......",".......",".......","RRRCRRR","RRRRRRR"],
- [".......",".......",".......","RRRRRRR","RRRRRRR"]]},
 {d:4,h:3,L:[
- [".......","RRRRRRR","RRRRRRR","RRRRRRR"],
- [".......",".......","RRCCRRR","RRRRRRR"],
- [".......",".......","RRRRRRR","RRRRRRR"]]},
-{d:6,h:4,L:[
- [".......",".......","RRCCCRR","RRRRRRR","RRRRRRR","RRRRRRR"],
- [".......",".......","RRRCCRR","RRRRRRR","RRRRRRR","RRRRRRR"],
- [".......",".......","RRRCRRR","RRRRRRR","RRRRRRR","RRRRRRR"],
- [".......",".......","RRRRRRR","RRRRRRR","RRRRRRR","RRRRRRR"]]}
+ [".......",".......",".......","RRRCRRR"],
+ [".......",".......",".......","RRRCRRR"],
+ [".......",".......",".......","RRRRRRR"]]},
+{d:4,h:3,L:[
+ [".......",".......","RRRBRRR","RRRRRRR"],
+ [".......",".......","RRRCRRR","RRRRRRR"],
+ [".......",".......","...C...","RRRRRRR"]]},
+{d:4,h:4,L:[
+ [".......",".......",".......","RRRBCRR"],
+ [".......",".......",".......","RRRRBRR"],
+ [".......",".......",".......","RRRRCRR"],
+ [".......",".......",".......","RRRRBRR"]]}
 ];
 const NC_ROUNDS=[NC_FLOORS,[{"d": 6, "h": 4, "L": [[".......", "..K....", "RRCCCRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRRRCRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", "...BB..", "RRRRCRR", "RRRRRRR"], [".......", ".......", ".......", "...BB..", "RRRRRRR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", "....K..", "RRRRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRRRBRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", "..B....", "RRCRCRR", "RRRRRRR"], [".......", ".......", ".......", "..B....", "RRCRRRR", "RRRRRRR"], [".......", ".......", ".......", "..B....", "RRRRRRR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", ".......", "RRRRRCR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRRCRBR", "RRRRRCR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRCRCBR", "RRRRRCR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", "...BB..", "RRRRCCR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RCCRCRR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", "..B....", "RRCRCCR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRCCRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".B.....", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RBCCRRR", "RCRRRRR"], [".......", ".......", ".......", ".......", "RCCRCRR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", ".......", "RRCRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRBRRRR", "RRCRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RRRBRRR", "RRRCRRR"], [".......", ".......", ".......", ".......", "RRCBRRR", "RRRCRRR"], [".......", ".......", ".......", ".......", "RRRRCRR", "RRRRRRR"]]}],[{"d": 6, "h": 5, "L": [[".......", ".......", "RRRRRBR", "RRRRRCR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRCRRCR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".B..B..", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", "....B..", "RRRRCRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RCRCRCR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", "....B..", "RRCRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRRCRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RRBBRRR", "RRCCRRR"], [".......", ".......", ".......", ".......", "RRRBRRR", "RRRCRRR"], [".......", ".......", ".......", ".......", "RRRRCRR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", ".......", "RRRCRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRRCRCR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RRCRRBR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RCRCRBR", "RRRRRCR"], [".......", ".......", ".......", ".......", "RRRRRCR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", ".......", "RRBRRRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRCRCRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RRCRRRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RRBCRRR", "RRCRRRR"], [".......", ".......", ".......", ".......", "RRRRRRR", "RRRRRRR"]]}, {"d": 6, "h": 5, "L": [[".......", ".......", "RRRRCRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", "RRRCCRR", "RRRRRRR", "RRRRRRR", "RRRRRRR"], [".......", ".......", ".......", "..B....", "RRCRCRR", "RRRRRRR"], [".......", ".......", ".......", ".......", "RRRCBRR", "RRRRCRR"], [".......", ".......", ".......", ".......", "RRRRRRR", "RRRRRRR"]]}]];
 const NCE=(()=>{
@@ -2401,35 +2399,47 @@ const DIRS=[[0,1],[1,0],[0,-1],[-1,0]];
 function I(s,x,y,z){return (z*s.YD+y)*s.W+x}
 function inb(s,x,y,z){return x>=0&&x<s.W&&y>=0&&y<s.YD&&z>=0&&z<s.ZD}
 function get(s,x,y,z){return inb(s,x,y,z)?s.g[I(s,x,y,z)]:0}
-function clone(s){return{W:s.W,YD:s.YD,ZD:s.ZD,OX:s.OX,TC:s.TC,desks:s.desks,boxes:s.boxes.slice(),g:s.g.slice(),dr:s.dr.slice(),cid:s.cid,fl:s.fl,cab:s.cab.map(c=>({...c})),p:{...s.p},dead:0,ev:[]}}
-function setN(s,ci,n){const c=s.cab[ci];for(let k=1;k<=c.n;k++){const i=I(s,c.x,c.y-k,c.z);s.g[i]=0;s.dr[i]=0}c.n=n;for(let k=1;k<=n;k++){const i=I(s,c.x,c.y-k,c.z);s.g[i]=5;s.dr[i]=ci+1}}
+function clone(s){return{W:s.W,YD:s.YD,ZD:s.ZD,OX:s.OX,TC:s.TC,g:s.g.slice(),dr:s.dr.slice(),cid:s.cid.slice(),aid:s.aid.slice(),fl:s.fl,cab:s.cab.map(c=>({...c})),arc:s.arc.map(a=>({...a})),p:{...s.p},dead:0,ev:[]}}
+/* cabinets: body (4) + drawer cells (5) in front of it. They never slide, but they fall if nothing holds them up. */
+function cCells(c){const o=[[c.x,c.y,c.z]];for(let k=1;k<=c.n;k++)o.push([c.x,c.y-k,c.z]);return o}
+function cOff(s,ci){const c=s.cab[ci];for(const[x,y,z]of cCells(c)){if(!inb(s,x,y,z))continue;const i=I(s,x,y,z);s.g[i]=0;s.dr[i]=0;s.cid[i]=0}}
+function cOn(s,ci){const c=s.cab[ci];cCells(c).forEach(([x,y,z],k)=>{if(!inb(s,x,y,z))return;const i=I(s,x,y,z);if(k===0){s.g[i]=4;s.cid[i]=ci+1}else{s.g[i]=5;s.dr[i]=ci+1}})}
+function setN(s,ci,n){cOff(s,ci);s.cab[ci].n=n;cOn(s,ci)}
 function brk(s,ci){const c=s.cab[ci];s.ev.push(['break',ci,c.n]);setN(s,ci,0);c.b=1;c.fuse=0}
+/* archive drawers: n=0 in its slot (7), n=1 half out: slot (7) + a step in front (8), n=2 all the way out: one block in front of the slot, spent. */
+function aCells(a){return a.n===0?[[a.x,a.y,a.z]]:a.n===1?[[a.x,a.y,a.z],[a.x,a.y-1,a.z]]:[[a.x,a.y-1,a.z]]}
+function aOff(s,ai){for(const[x,y,z]of aCells(s.arc[ai])){if(!inb(s,x,y,z))continue;const i=I(s,x,y,z);s.g[i]=0;s.aid[i]=0}}
+function aOn(s,ai){const a=s.arc[ai];aCells(a).forEach(([x,y,z],k)=>{if(!inb(s,x,y,z))return;const i=I(s,x,y,z);s.g[i]=(a.n===1&&k===1)?8:7;s.aid[i]=ai+1})}
 function standCell(s){const p=s.p;if(p.hang>=0||!inb(s,p.x,p.y,p.z-1))return-1;return I(s,p.x,p.y,p.z-1)}
 function standOn(s){const p=s.p;if(p.hang>=0||!inb(s,p.x,p.y,p.z-1))return-1;const i=I(s,p.x,p.y,p.z-1);return s.g[i]===5?s.dr[i]-1:-1}
-function grabT(s){const p=s.p;if(p.f!==0)return-1;const x=p.x,y=p.y+1,z=p.z;if(!inb(s,x,y,z))return-1;const i=I(s,x,y,z),v=s.g[i];
+function grabT(s){const p=s.p;if(p.f!==0||p.hang>=0)return-1;const x=p.x,y=p.y+1,z=p.z;if(!inb(s,x,y,z))return-1;const i=I(s,x,y,z),v=s.g[i];
  if(v===4){const ci=s.cid[i]-1,c=s.cab[ci];return(c.n===0&&!c.b)?ci:-1}
  if(v===5){const ci=s.dr[i]-1,c=s.cab[ci];return c.y-c.n===y?ci:-1}return-1}
-function mvBox(s,a,b){const bi=s.boxes.indexOf(a);s.boxes[bi]=b;s.g[a]=0;s.g[b]=7}
-function settle(s){const L=s.W*s.YD;for(let it=0;it<60;it++){let moved=false;const ord=s.boxes.map((i,bi)=>bi).filter(bi=>s.boxes[bi]>=0).sort((a,b)=>s.boxes[a]-s.boxes[b]);
- for(const bi of ord){const i=s.boxes[bi],z=Math.floor(i/L);if(z>0&&s.g[i-L])continue;moved=true;s.g[i]=0;if(z===0){s.boxes[bi]=-1;s.ev.push('lost');continue}
-  const j=i-L,x=i%s.W,y=Math.floor(i/s.W)%s.YD,p=s.p;if(p.x===x&&p.y===y&&p.z===z-1)s.dead=2;s.g[j]=7;s.boxes[bi]=j;s.ev.push(['bfall',bi])}
+function grabA(s){const p=s.p;if(p.f!==0||p.hang>=0)return-1;const x=p.x,y=p.y+1,z=p.z;if(!inb(s,x,y,z))return-1;const i=I(s,x,y,z),v=s.g[i];
+ if(v===7){const ai=s.aid[i]-1;return s.arc[ai].n===0?ai:-1}
+ if(v===8)return s.aid[i]-1;return-1}
+/* gravity: anything that isn't racks or floor falls until something is under it. Falling things crush you. */
+function settle(s){for(let it=0;it<400;it++){let moved=false;const ord=[];s.cab.forEach((c,i)=>ord.push([c.z,0,i]));s.arc.forEach((a,i)=>ord.push([a.z,1,i]));ord.sort((a,b)=>a[0]-b[0]);
+ for(const[,t,i]of ord){const o=t?s.arc[i]:s.cab[i],cells=t?aCells(o):cCells(o);if(o.z<=0)continue;if(cells.some(([x,y,z])=>get(s,x,y,z-1)))continue;
+  if(t)aOff(s,i);else cOff(s,i);o.z--;const p=s.p;for(const[x,y,z]of t?aCells(o):cCells(o))if(p.x===x&&p.y===y&&p.z===z)s.dead=2;if(t)aOn(s,i);else cOn(s,i);s.ev.push(['fall',t,i]);moved=true}
  if(!moved)return}}
-function grabBox(s){const p=s.p;return p.f===0&&p.hang<0&&get(s,p.x,p.y+1,p.z)===7}
 function dropFall(s){const p=s.p;let n=0;while(!get(s,p.x,p.y,p.z-1)){p.z--;n++;if(p.z<0){s.dead=1;return}}if(n>1)s.ev.push('thud')}
 function support(s){const p=s.p;if(p.hang>=0){const d=DIRS[p.hang];if(!get(s,p.x-d[0],p.y-d[1],p.z)){p.hang=-1;dropFall(s)}return}dropFall(s)}
+function stepBack(s,oy,by,r){const p=s.p;p.y=by;if(get(s,p.x,by,p.z-1))return r;if(!get(s,p.x,oy,p.z-1))return r;p.z--;p.hang=2;return r+'hang'}
 function core(s,a){const p=s.p;
  if(p.hang>=0){if(a.t!=='mv')return'none';const sd=DIRS[p.hang],hx=p.x-sd[0],hy=p.y-sd[1],hz=p.z;
   if(a.d===0){if(get(s,hx,hy,hz+1)||get(s,p.x,p.y,p.z+1))return'none';p.x=hx;p.y=hy;p.z=hz+1;p.hang=-1;p.f=0;return'climb'}
   if(a.d===2){p.hang=-1;return'drop'}
   const m=a.d===3?-1:1,nx=p.x+m;if(nx<0||nx>=s.W)return'none';if(get(s,nx,p.y,p.z)||!get(s,hx+m,hy,hz))return'none';p.x=nx;return'shimmy'}
- if(a.t==='grab'&&(a.d===0||a.d===2)){if(p.f!==0){p.f=0;return(grabT(s)>=0||grabBox(s))?'turn':'none'}
-  if(grabBox(s)){const bi=I(s,p.x,p.y+1,p.z);if(a.d===0){if(!inb(s,p.x,p.y+2,p.z)||get(s,p.x,p.y+2,p.z))return'none';mvBox(s,bi,I(s,p.x,p.y+2,p.z));return'bpush'}
-   const by=p.y-1;if(by<0||get(s,p.x,by,p.z))return'none';const oy=p.y;mvBox(s,bi,I(s,p.x,oy,p.z));p.y=by;if(get(s,p.x,by,p.z-1))return'bpull';if(!get(s,p.x,oy,p.z-1))return'bpull';p.z--;p.hang=2;return'bpullhang'}
+ if(a.t==='grab'&&(a.d===0||a.d===2)){if(p.f!==0){p.f=0;return(grabT(s)>=0||grabA(s)>=0)?'turn':'none'}
+  const ai=grabA(s);if(ai>=0){const A=s.arc[ai];
+   if(a.d===0){if(A.n!==1)return'none';aOff(s,ai);A.n=0;aOn(s,ai);return'apush'}
+   if(A.n===1){aOff(s,ai);A.n=2;aOn(s,ai);return'aout'}
+   const by=p.y-1;if(by<0||get(s,p.x,by,p.z))return'none';const oy=p.y;aOff(s,ai);A.n=1;aOn(s,ai);return stepBack(s,oy,by,'apull')}
   const ci=grabT(s);if(ci<0)return'none';const c=s.cab[ci];
   if(a.d===0){if(c.n===0)return'none';setN(s,ci,c.n-1);return'push'}
-  if(c.n>=3)return'none';const by=p.y-1;if(by<0||get(s,p.x,by,p.z))return'none';
-  const oy=p.y;setN(s,ci,c.n+1);p.y=by;if(get(s,p.x,by,p.z-1))return'pull';
-  if(!get(s,p.x,oy,p.z-1))return'pull';p.z--;p.hang=2;return'pullhang'}
+  if(c.n>=2)return'none';const by=p.y-1;if(by<0||get(s,p.x,by,p.z))return'none';
+  const oy=p.y;setN(s,ci,c.n+1);return stepBack(s,oy,by,'pull')}
  if(a.t==='grab')return'none';
  const d=DIRS[a.d],turned=p.f!==a.d;p.f=a.d;const tx=p.x+d[0],ty=p.y+d[1];
  if(tx<0||tx>=s.W||ty<0)return turned?'turn':'none';
@@ -2438,42 +2448,39 @@ function core(s,a){const p=s.p;
  if(get(s,tx,ty,p.z-2)){p.x=tx;p.y=ty;p.z--;return'down'}
  if(a.d!==2)return turned?'turn':'bump';
  p.x=tx;p.y=ty;p.z--;p.hang=2;p.f=0;return'hang'}
-function act(s,a){if(s.dead)return'none';const before=standOn(s),bc=standCell(s);const r=core(s,a);if(r==='none'||r==='turn')return r;
+function act(s,a){if(s.dead)return'none';const before=standOn(s);const r=core(s,a);if(r==='none'||r==='turn')return r;
  let after=standOn(s);
- if(bc>=0&&s.g[bc]===6&&standCell(s)!==bc){s.g[bc]=0;s.ev.push(['crumble',bc])}
  if(before>=0&&before!==after&&s.cab[before].n>=2)brk(s,before);
  settle(s);if(s.dead)return r;support(s);if(s.dead)return r;after=standOn(s);
- if(after>=0){const c=s.cab[after];if(c.n>=2&&before!==after)s.ev.push(['creak',after]);
-  if(c.n>=3){if(before!==after)c.fuse=2;else if(--c.fuse<=0){brk(s,after);settle(s);support(s)}}}
+ if(after>=0&&s.cab[after].n>=2&&before!==after)s.ev.push(['creak',after]);
  return r}
-function tick3(s){const ci=standOn(s);if(ci>=0&&s.cab[ci].n>=3){brk(s,ci);settle(s);support(s);return true}return false}
+function tick3(s){return false}
 function build(F,PW=7){const OX=15,W=PW+30;let Y=0,B=0;const meta=[];for(const f of F){meta.push({Y,B,d:f.d,h:f.h});Y+=f.d;B+=f.h+1}
- const YD=Y+3,ZD=B+4,N=W*YD*ZD,s={W,YD,ZD,OX,g:new Uint8Array(N),dr:new Int16Array(N),cid:new Int16Array(N),fl:new Int8Array(N).fill(-1),cab:[],desks:[],boxes:[],p:null,dead:0,ev:[]};
- const put=(x,y,z,v,fl)=>{const i=I(s,x,y,z);s.g[i]=v;if(fl!=null)s.fl[i]=fl;if(v===4){s.cab.push({x,y,z,n:0,b:0,fuse:0});s.cid[i]=s.cab.length}if(v===6)s.desks.push(i);if(v===7)s.boxes.push(i)};
+ const YD=Y+3,ZD=B+4,N=W*YD*ZD,s={W,YD,ZD,OX,g:new Uint8Array(N),dr:new Int16Array(N),cid:new Int16Array(N),aid:new Int16Array(N),fl:new Int8Array(N).fill(-1),cab:[],arc:[],p:null,dead:0,ev:[]};
+ const put=(x,y,z,v,fl)=>{const i=I(s,x,y,z);s.g[i]=v;if(fl!=null)s.fl[i]=fl;if(v===4){s.cab.push({x,y,z,n:0,b:0,fuse:0});s.cid[i]=s.cab.length}if(v===7){s.arc.push({x,y,z,n:0});s.aid[i]=s.arc.length}};
  const TC=[OX-4,OX-9,OX-14,OX+PW+3,OX+PW+8,OX+PW+13],LCOL=[];for(const c of TC)LCOL.push(c-1,c,c+1);const cols=[...LCOL];for(let x=OX;x<OX+PW;x++)cols.push(x);
  F.forEach((f,k)=>{const m=meta[k];for(let y=0;y<f.d;y++)for(const x of cols)put(x,m.Y+y,m.B,3,k);
-  f.L.forEach((rows,zi)=>rows.forEach((row,y)=>[...row].forEach((ch,x)=>{const X=x+OX,Z=m.B+1+zi;if(ch==='C')put(X,m.Y+y,Z,4);else if(ch==='R')put(X,m.Y+y,Z,2);else if(ch==='K')put(X,m.Y+y,Z,6);else if(ch==='B')put(X,m.Y+y,Z,7)})));
+  f.L.forEach((rows,zi)=>rows.forEach((row,y)=>[...row].forEach((ch,x)=>{const X=x+OX,Z=m.B+1+zi;if(ch==='C')put(X,m.Y+y,Z,4);else if(ch==='R')put(X,m.Y+y,Z,2);else if(ch==='B'||ch==='A')put(X,m.Y+y,Z,7)})));
   for(let y=0;y<f.d;y++){const tz=Math.round(y*f.h/Math.max(1,f.d-1));for(const c of TC)for(let x=c-1;x<=c+1;x++){const t2=x===c?tz:Math.max(0,tz-((x+y+k)%2));for(let z=1;z<=t2;z++)put(x,m.Y+y,m.B+z,(x+y+z)%3===0?4:2)}}});
  for(let y=Y;y<Y+3;y++)for(const x of cols)put(x,y,B,3,F.length);
  const slabs=meta.map(m=>[m.Y,m.d,m.B]).concat([[Y,3,B]]);for(let k=1;k<slabs.length;k++){const[y0,dd,b]=slabs[k],pb=slabs[k-1][2];for(let y=y0;y<y0+dd;y++)for(const x of cols)for(let z=pb+1;z<b;z++)put(x,y,z,3)}
- F.forEach((f,k)=>{if(f.pre)for(const[x,y,z,n]of f.pre){const m=meta[k],i=I(s,x+OX,m.Y+y,m.B+1+z);setN(s,s.cid[i]-1,n)}});
+ F.forEach((f,k)=>{if(f.pre)for(const[x,y,z,n]of f.pre){const m=meta[k],i=I(s,x+OX,m.Y+y,m.B+1+z);if(s.g[i]===4)setN(s,s.cid[i]-1,n);else if(s.g[i]===7){const ai=s.aid[i]-1;aOff(s,ai);s.arc[ai].n=n;aOn(s,ai)}}});
  s.TC=TC;s.p={x:OX+3,y:0,z:1,f:0,hang:-1};settle(s);s.ev=[];return{s,meta,goal:F.length}}
 function floorAt(s){const p=s.p;if(p.hang>=0)return-1;if(!inb(s,p.x,p.y,p.z-1))return-1;const i=I(s,p.x,p.y,p.z-1);return s.g[i]===3?s.fl[i]:-1}
 const A=[];for(let d=0;d<4;d++)A.push({t:'mv',d});A.push({t:'grab',d:0});A.push({t:'grab',d:2});
-function key(s){const p=s.p;let o=p.x+','+p.y+','+p.z+','+p.f+','+p.hang;for(const c of s.cab)o+=c.n+(c.b?'b':'')+(c.fuse||'');o+='|';for(const i of s.desks)o+=s.g[i]?1:0;o+='|'+s.boxes.join(',');return o}
+function key(s){const p=s.p;let o=p.x+','+p.y+','+p.z+','+p.f+','+p.hang+'|';for(const c of s.cab)o+=c.z+'.'+c.n+(c.b?'b':'')+',';o+='|';for(const a of s.arc)o+=a.z+'.'+a.n+',';return o}
 function crop(S,meta,k){const m=meta[k];if(!m)return clone(S);const nx=meta[k+1],x0=S.OX-1,x1=S.OX+8,y0=Math.max(0,m.Y-2),y1=Math.min(S.YD,(nx?nx.Y:m.Y+m.d)+3),z0=Math.max(0,m.B-3),z1=Math.min(S.ZD,m.B+m.h+5);
- const W=x1-x0,YD=y1-y0,ZD=z1-z0,N=W*YD*ZD,s={W,YD,ZD,OX:S.OX-x0,TC:null,g:new Uint8Array(N),dr:new Int16Array(N),cid:new Int16Array(N),fl:new Int8Array(N).fill(-1),cab:[],desks:[],boxes:[],p:{...S.p,x:S.p.x-x0,y:S.p.y-y0,z:S.p.z-z0},dead:0,ev:[]};
- const cmap=new Map();
- for(let z=0;z<ZD;z++)for(let y=0;y<YD;y++)for(let x=0;x<W;x++){const i=((z+z0)*S.YD+y+y0)*S.W+x+x0,j=(z*YD+y)*W+x;let v=S.g[i];s.fl[j]=S.fl[i];
-  if(v===4){const ci=S.cid[i]-1;cmap.set(ci,s.cab.length);s.cab.push({...S.cab[ci],x,y,z});s.cid[j]=s.cab.length}
-  if(v===6)s.desks.push(j);if(v===7)s.boxes.push(j);s.g[j]=v}
- for(let j=0;j<N;j++)if(s.g[j]===5){const x=j%W,y=Math.floor(j/W)%YD,z=Math.floor(j/(W*YD)),i=((z+z0)*S.YD+y+y0)*S.W+x+x0,ci=cmap.get(S.dr[i]-1);if(ci==null)s.g[j]=2;else s.dr[j]=ci+1}
- for(const c of s.cab){}return s}
+ const W=x1-x0,YD=y1-y0,ZD=z1-z0,N=W*YD*ZD,s={W,YD,ZD,OX:S.OX-x0,TC:null,g:new Uint8Array(N),dr:new Int16Array(N),cid:new Int16Array(N),aid:new Int16Array(N),fl:new Int8Array(N).fill(-1),cab:[],arc:[],p:{...S.p,x:S.p.x-x0,y:S.p.y-y0,z:S.p.z-z0},dead:0,ev:[]};
+ const cin=c=>c.x>=x0&&c.x<x1&&c.y>=y0&&c.y<y1&&c.z>=z0&&c.z<z1;
+ for(let z=0;z<ZD;z++)for(let y=0;y<YD;y++)for(let x=0;x<W;x++){const i=((z+z0)*S.YD+y+y0)*S.W+x+x0,j=(z*YD+y)*W+x;s.fl[j]=S.fl[i];const v=S.g[i];s.g[j]=(v===4||v===5||v===7||v===8)?2:v}
+ S.cab.forEach(c=>{if(!cin(c))return;s.cab.push({...c,x:c.x-x0,y:c.y-y0,z:c.z-z0});const ci=s.cab.length-1;for(const[x,y,z]of cCells(s.cab[ci]))if(inb(s,x,y,z))s.g[I(s,x,y,z)]=0;cOn(s,ci)});
+ S.arc.forEach(a=>{if(!cin(a))return;s.arc.push({...a,x:a.x-x0,y:a.y-y0,z:a.z-z0});const ai=s.arc.length-1;for(const[x,y,z]of aCells(s.arc[ai]))if(inb(s,x,y,z))s.g[I(s,x,y,z)]=0;aOn(s,ai)});
+ return s}
 function* solveGen(S0,meta,k,lim=60000,wantPath){const s0=crop(S0,meta,k);if(floorAt(s0)>k)return wantPath?[]:true;const seen=new Set([key(s0)]);let q=[[s0,null]],n=0;
- while(q.length){const nq=[];for(const[s,path]of q)for(const a of A){const t=clone(s);const r=act(t,a);if(r==='none'||r==='turn'&&false||t.dead)continue;const np=wantPath?(path||[]).concat([(a.t==='grab'?'Z':'')+'URDL'[a.d]]):null;if(floorAt(t)>k)return wantPath?np:true;const kk=key(t);if(seen.has(kk))continue;seen.add(kk);if(++n>lim)return null;if(n%300===0)yield 0;nq.push([t,np])}q=nq}
+ while(q.length){const nq=[];for(const[s,path]of q)for(const a of A){const t=clone(s);const r=act(t,a);if(r==='none'||t.dead)continue;const np=wantPath?(path||[]).concat([(a.t==='grab'?'Z':'')+'URDL'[a.d]]):null;if(floorAt(t)>k)return wantPath?np:true;const kk=key(t);if(seen.has(kk))continue;seen.add(kk);if(++n>lim)return null;if(n%300===0)yield 0;nq.push([t,np])}q=nq}
  return wantPath?null:false}
 function solve(S0,meta,k,lim,wantPath){const g=solveGen(S0,meta,k,lim,wantPath);let r;do{r=g.next()}while(!r.done);return r.value}
-return{DIRS,get,clone,act,build,floorAt,I,inb,solveGen,solve,tick3,standOn,standCell,grabT,grabBox,setN,brk,settle}})();
+return{DIRS,get,clone,act,build,floorAt,I,inb,solveGen,solve,tick3,standOn,standCell,grabT,grabA,setN,brk,settle,cCells,aCells,key,crop}})();
 const ncDir=f=>['u','r','d','l'][f];
 function ncBlockXY(x,y,z){return[x*NBW,-(z+1)*NFH-y*NTH]}
 function ncPlayerXY(p){if(p.hang<0)return{x:p.x*NBW+NBW/2,y:-p.z*NFH-p.y*NTH-NTH/2,hang:false,f:p.f};
@@ -2557,7 +2564,7 @@ function ncMaybeTick(dt){const M=NCL.maybe,p=NCL.s.p;if(!M||NCL.lock||busy||D.on
  if(p.hang<0&&p.x===M.x&&p.y===M.y&&p.z===M.z&&K.grab&&K.down){ncMaybeEnd(true);return}
  if(M.t>18000||p.z>M.z+3)ncMaybeEnd(false)}
 const NC_EVENTS=[
- {2:()=>ncBark('marco','Is this... part of the interview?',3000),4:()=>ncBark('maybe',"I can't see the top.",2600)},
+ {2:()=>ncBark('marco','Is this... part of the interview?',3000),3:()=>ncBark('maybe',"I can't see the top.",2600)},
  {0:()=>ncBark('marco',"Do you think they're grading us right now?",3200),2:()=>ncEllie(),4:()=>ncInternDeath('jin',{before:async e=>{await wait(520)},after:async()=>{setTimeout(()=>ncBark('maybe','*crying*',2400),700)}})},
  {0:()=>ncInternDeath('chad',{steps:4,out:3,fast:true,approach:e=>ncBark('chad','MOVE! MOVE! MOVE!',2400),before:async e=>{ncBark('chad','WHOA—',800);await wait(260)},after:async()=>{setTimeout(()=>ncBark('marco','CHAD!',1800),300);setTimeout(()=>banner('RICO: Chad! ...Who was Chad? Keep climbing!'),1400)}}),
   2:()=>ncInternDeath('marco',{steps:3,out:3,approach:e=>ncBark('marco','Hey, after this, do you want to—',2600),after:async()=>{setTimeout(()=>ncBark('maybe','*whimpering*',2200),900)}}),
@@ -2603,7 +2610,7 @@ async function ncRound(n){EP++;D.on=false;C.on=false;hideDlg();chEl.style.displa
  for(const t of['victory','office','cafe','boss'])trkStop(t);MU.cafeOn=false;LD.on=false;
  await fade(1,500);
  const B=NCE.build(NC_ROUNDS[n]);Object.assign(NCL,{on:true,round:n,s:B.s,meta:B.meta,goal:B.goal,floor:0,cp:NCE.clone(B.s),undo:[],coffee:5,tw:null,fx:[],falls:[],chk:null,lock:true,lesson:{},fired:{},shake:0,red:0,stains:[],idr:[],focus:null,maybe:null,paused:false,
-  ext:B.s.cab.map(c=>c.n),wob:B.s.cab.map(()=>0),fuseT:0,shred:{on:n>0,z:-2.5,rate:NC_RATE[n]}});
+  ext:B.s.cab.map(c=>c.n),aext:B.s.arc.map(a=>a.n),ftw:null,wob:B.s.cab.map(()=>0),fuseT:0,shred:{on:n>0,z:-2.5,rate:NC_RATE[n]}});
  NCL.cam.init=false;NCL.pose=ncPlayerXY(B.s.p);S={id:'nc',ents:[],papers:[],props:[],solid:[[0]],fx:[]};ncSetupInterns();
  trk('chase').off=0;climbMusic(n===2||NCL.dead.ellie?'dark':'light');await fade(0,900);
  await ncRoundIntro(n);if(n===0)NCL.lesson[0]=1;
@@ -2631,14 +2638,13 @@ async function ladderClimb(from=0){st.day=4;NCL.dead={};NCL.seen={};if(from>=2){
  if(from<=1){await ncRound(1);await ncLanding(2)}
  if(from<=2){await ncRound(2);await ncTopDoor()}}
 const NC_LESSON={
- 1:[[RM,'Lesson two. |Filing cabinets.'],[RM,'The cabinets don\'t move. |The drawers do.'],[RM,'Face a cabinet, hold Z and press DOWN to pull its drawer out. |Stand on the drawer. |It\'s a step.'],[RM,'Hold Z and press UP to push a drawer back in.'],[RM,'Made a mistake? |X undoes it. |You get five coffees. |Drink them wisely.'],[RM,'R puts the whole floor back the way it was.']],
- 2:[[RM,'Lesson three. |Stability.'],[RM,'Pull a drawer out once, and it holds. |Forever.'],[RM,'Pull it out twice, and it holds you exactly once. |Step off, and it\'s gone.'],[RM,'Like most opportunities here.']],
- 3:[[RM,'Lesson four. |Sometimes there is nowhere to step back to.'],[RM,'Pull anyway. |You\'ll hang from the edge.'],[RM,'LEFT and RIGHT to shimmy along it. |UP to climb. |DOWN to let go.']],
- 4:[[RM,'Last floor of Probation. |No more lessons.'],[RM,'One more thing. |A drawer pulled out three times won\'t even wait for you to step off.'],[RM,'Cross it fast. |Everything you\'ve learned. |Show me.']]};
-const NC_TIPS={1:'Hold Z + Down: pull drawer · Hold Z + Up: push in · X: undo · R: reset floor',2:'Drawer out 1: safe · out 2: breaks when you step off · X: undo · R: reset',3:'Hanging: Left/Right shimmy · Up climb · Down let go',4:'Out 3: breaks fast · X: undo · R: reset floor'};
+ 1:[[RM,'Lesson two. |Filing cabinets.'],[RM,'The cabinets are bolted down. |The drawers are not.'],[RM,'Face a cabinet, hold Z and press DOWN to pull its drawer out. |Stand on the drawer. |It\'s a step.'],[RM,'Hold Z and press UP to push a drawer back in.'],[RM,'Pull a drawer out once, and it holds. |Forever.'],[RM,'Pull it out twice, and it holds you exactly once. |Step off, and it\'s gone.'],[RM,'Like most opportunities here.'],[RM,'Made a mistake? |X undoes it. |You get five coffees. |Drink them wisely.'],[RM,'R puts the whole floor back the way it was.']],
+ 2:[[RM,'Lesson three. |The archives.'],[RM,'Twenty years of paperwork. |Nobody\'s opened them.'],[RM,'Hold Z and pull one halfway out. |That\'s a step.'],[RM,'Pull it all the way out, |and whatever was sitting on it comes down one.'],[RM,'Bolted down, I said. |Not to each other.'],[RM,'And there\'s no pushing it back in after that. |Something else has taken its place.']],
+ 3:[[RM,'Last floor of Probation. |No more lessons.'],[RM,'One more thing. |Sometimes there is nowhere to step back to.'],[RM,'Pull anyway. |You\'ll hang from the edge.'],[RM,'LEFT and RIGHT to shimmy along it. |UP to climb. |DOWN to let go.'],[RM,'Everything you\'ve learned. |Show me.']]};
+const NC_TIPS={1:'Z + Down: pull drawer · Z + Up: push in · out 1: safe · out 2: breaks when you step off',2:'Archive: Z + Down once = step · twice = all the way out, what\'s on top drops',3:'Hanging: Left/Right shimmy · Up climb · Down let go · X: undo · R: reset'};
 async function ncLesson(k){if(NCL.lesson[k])return;NCL.lesson[k]=1;const L=NC_LESSON[k];if(!L)return;NCL.lock=true;busy=true;for(const[s,t]of L)await say(s,t);obj(NC_TIPS[k]||'');busy=false;NCL.lock=false}
 function ncEvents(dur){const s=NCL.s;
- let bf=0;for(const e of s.ev){if(Array.isArray(e)&&e[0]==='bfall')bf++}if(bf)setTimeout(()=>{noise(.3,.09);tone(80,.18,'square',.05);NCL.shake=150},dur+260);
+ let bf=0;for(const e of s.ev){if(Array.isArray(e)&&e[0]==='fall')bf++}if(bf)setTimeout(()=>{noise(.35,.1);tone(70,.22,'square',.06);NCL.shake=220},dur+300);
  for(const e of s.ev){if(!Array.isArray(e))continue;
   if(e[0]==='crumble'){const i=e[1],x=i%s.W,y=Math.floor(i/s.W)%s.YD,z=Math.floor(i/(s.W*s.YD)),[bx,by]=ncBlockXY(x,y,z);NCL.falls.push({x:bx,y:by-NTH,L:1,vy:0,t:0,desk:1});setTimeout(()=>{noise(.3,.1);tone(150,.15,'sawtooth',.05)},Math.max(0,dur-60))}
   if(e[0]==='break'){const c=s.cab[e[1]],[bx,by]=ncBlockXY(c.x,c.y,c.z);NCL.ext[e[1]]=0;NCL.falls.push({x:bx,y:by,L:Math.max(1,e[2]),vy:0,t:0});setTimeout(()=>{noise(.35,.12);tone(110,.25,'sawtooth',.06)},Math.max(0,dur-80));NCL.shake=250}
@@ -2647,39 +2653,39 @@ function ncEvents(dur){const s=NCL.s;
 function ncAct(a){const s=NCL.s,before=NCE.clone(s),oldPose=ncPlayerXY(s.p),r=NCE.act(s,a);
  if(r==='none'){if(NCL.bumpT<=0){tone(120,.05,'square',.03);NCL.bumpT=260}return}
  if(r==='turn'){NCL.pose=ncPlayerXY(s.p);NCL.tw={t:0,dur:80,a:oldPose,b:NCL.pose,arc:0};return}
- NCL.undo.push(before);if(NCL.undo.length>40)NCL.undo.shift();{const L=s.W*s.YD;NCL.btw=new Map();before.boxes.forEach((a,bi)=>{const b=s.boxes[bi];if(a===b||a<0||b<0)return;const ox=a%s.W,oy=Math.floor(a/s.W)%s.YD,oz=Math.floor(a/L),nz=Math.floor(b/L),fall=nz<oz&&(a%L)===(b%L);NCL.btw.set(bi,{fx:ox,fy:oy,fz:oz,t:0,dur:fall?120+80*(oz-nz):220,delay:fall?230:0,fall})})}if(s.p.hang<0&&NCL.hist){NCL.hist.push({x:s.p.x,y:s.p.y,z:s.p.z});if(NCL.hist.length>60)NCL.hist.shift()}NCL.fuseT=0;
- const np=ncPlayerXY(s.p),dur={walk:150,climb:230,down:190,hang:230,pullhang:260,shimmy:170,drop:200,push:200,pull:230,bpush:220,bpull:240,bpullhang:270}[r]||180;
+ NCL.undo.push(before);if(NCL.undo.length>40)NCL.undo.shift();if(s.p.hang<0&&NCL.hist){NCL.hist.push({x:s.p.x,y:s.p.y,z:s.p.z});if(NCL.hist.length>60)NCL.hist.shift()}NCL.fuseT=0;
+ const np=ncPlayerXY(s.p),dur={walk:150,climb:230,down:190,hang:230,pullhang:260,shimmy:170,drop:200,push:200,pull:230,apush:220,apull:240,apullhang:270,aout:240}[r]||180;
  const fallDur=oldPose.y<np.y?(np.y-oldPose.y)/NFH*70:0;
  NCL.tw={t:0,dur:dur+fallDur,a:oldPose,b:np,arc:r==='climb'?7:0};NCL.slot={y:Math.min(before.p.y,s.p.y),z:Math.max(before.p.z,s.p.z)};
- if(r==='climb')tone(330,.06,'square',.03);else if(r==='bpush'||r==='bpull'||r==='bpullhang'){noise(.2,.06);tone(70,.15,'square',.05)}else if(r==='push'||r==='pull'||r==='pullhang'){noise(.12,.05);tone(r==='push'?150:90,.1,'square',.04)}else if(r==='walk'||r==='down')tone(200,.03,'square',.02);else if(r==='hang'||r==='shimmy')tone(260,.04,'triangle',.03);
+ NCL.ftw=new Map();const fdl=/^(aout|apull|pull|push|apush)/.test(r)?230:Math.round(dur*.7);before.cab.forEach((c,i)=>{const n=s.cab[i];if(n&&n.z<c.z)NCL.ftw.set('c'+i,{dz:c.z-n.z,t:0,delay:fdl,dur:110+70*(c.z-n.z)})});before.arc.forEach((a,i)=>{const n=s.arc[i];if(n&&n.z<a.z)NCL.ftw.set('a'+i,{dz:a.z-n.z,t:0,delay:fdl,dur:110+70*(a.z-n.z)})});
+ if(r==='climb')tone(330,.06,'square',.03);else if(/^a(push|pull|out)/.test(r)){noise(.2,.06);tone(70,.15,'square',.05)}else if(r==='push'||r==='pull'||r==='pullhang'){noise(.12,.05);tone(r==='push'?150:90,.1,'square',.04)}else if(r==='walk'||r==='down')tone(200,.03,'square',.02);else if(r==='hang'||r==='shimmy')tone(260,.04,'triangle',.03);
  ncEvents(dur);
  if(s.dead){ncDeath(s.dead);return}
  const f=NCE.floorAt(s);if(f>NCL.floor){NCL.floor=f;if(NCL.shred.on&&NCL.meta[f])NCL.shred.z=NCL.meta[f].B-2.5;NCL.cp=NCE.clone(s);NCL.undo=[];NCL.chk=null;if(f>=NCL.goal){ncFinish();return}if(NCL.round===0)setTimeout(()=>ncLesson(f),dur+150);setTimeout(()=>ncFireEvent(f),dur+150);return}
  if(NCL.round===0)ncStartCheck()}
 function ncStartCheck(){NCL.chk={gen:NCE.solveGen(NCL.s,NCL.meta,NCL.floor),k:NCL.floor}}
-const NC_WHY=["You've walked into a spot with no step left to climb.","You've put the drawers somewhere you can't use them. |A drawer only helps if you can stand in front of it to pull it, and then stand on it.","You broke the drawer you needed. |A drawer that's out twice holds you once. |Step off, and it's gone.","You let go of the only ledge that led anywhere. |When you hang, shimmy to a spot you can climb back onto.","You used up the drawers you needed. |Count your steps before you pull."];
+const NC_WHY=["You've walked into a spot with no step left to climb.","You've put the drawers somewhere you can't use them. |A drawer only helps if you can stand in front of it to pull it, and then stand on it.","You left the archive where it can't help you anymore. |Halfway out is a step. |All the way out is a restructure.","You used up the drawers you needed. |Count your steps before you pull."];
 async function ncCheckmate(){NCL.lock=true;busy=true;const k=NCL.floor;await wait(250);tone(220,.3,'square',.05);tone(165,.5,'square',.05,.25);
- await say(RM,'Stop.');await say(RM,'Look at where you are. |There is no way up from here anymore.');await say(RM,NC_WHY[k]||NC_WHY[4]);await say(RM,'Resetting the floor. |Your coffees are untouched.');await say(RM,'Enjoy it. |After Probation, nobody resets anything for you.');
+ await say(RM,'Stop.');await say(RM,'Look at where you are. |There is no way up from here anymore.');await say(RM,NC_WHY[k]||NC_WHY[NC_WHY.length-1]);await say(RM,'Resetting the floor. |Your coffees are untouched.');await say(RM,'Enjoy it. |After Probation, nobody resets anything for you.');
  await fade(1,300);ncRestore(NCL.cp);await fade(0,300);busy=false;NCL.lock=false}
 async function ncDeath(kind){NCL.lock=true;busy=true;const e=EP;await wait(kind===3?150:700);if(e!==EP)return;
  NCL.shake=500;noise(.5,.14);tone(50,.4,'sawtooth',.08);if(kind===3){const q=ncPlayerXY(NCL.s.p);ncBlood(q.x,q.y,120);NCL.red=1;ncShredSound();climbMusic(null)}await wait(900);
  await say(RM,kind===3?['The shredder thanks you for your contribution.','That is what we call downsizing.','Again. |From the top of this floor.'][Math.random()*3|0]:['That is one way to leave the company.','Falling is not climbing. |Try again.','The bottom is not a promotion.'][Math.random()*3|0]);if(kind===3)climbMusic(NCL.round===2||NCL.dead.ellie?'dark':'light');
  await fade(1,300);ncRestore(NCL.cp);await fade(0,300);busy=false;NCL.lock=false}
-function ncRestore(st0){NCL.s=NCE.clone(st0);NCL.btw=null;if(NCL.hist)NCL.hist=[{x:NCL.s.p.x,y:NCL.s.p.y,z:NCL.s.p.z}];if(NCL.shred.on&&NCL.meta[NCL.floor])NCL.shred.z=NCL.meta[NCL.floor].B-2.5;NCL.tw=null;NCL.pose=ncPlayerXY(NCL.s.p);NCL.fx=[];NCL.falls=[];NCL.undo=[];NCL.chk=null;NCL.ext=NCL.s.cab.map(c=>c.n);NCL.wob=NCL.s.cab.map(()=>0);NCL.fuseT=0}
+function ncRestore(st0){NCL.s=NCE.clone(st0);NCL.ftw=null;NCL.aext=NCL.s.arc.map(a=>a.n);if(NCL.hist)NCL.hist=[{x:NCL.s.p.x,y:NCL.s.p.y,z:NCL.s.p.z}];if(NCL.shred.on&&NCL.meta[NCL.floor])NCL.shred.z=NCL.meta[NCL.floor].B-2.5;NCL.tw=null;NCL.pose=ncPlayerXY(NCL.s.p);NCL.fx=[];NCL.falls=[];NCL.undo=[];NCL.chk=null;NCL.ext=NCL.s.cab.map(c=>c.n);NCL.wob=NCL.s.cab.map(()=>0);NCL.fuseT=0}
 function ncUndo(){if(!NCL.on||NCL.lock||busy||D.on)return;if(!NCL.undo.length)return;if(NCL.coffee<=0){tone(110,.2,'square',.04);return}
- const st0=NCL.undo.pop();NCL.coffee--;NCL.s=st0;NCL.btw=null;NCL.tw=null;NCL.pose=ncPlayerXY(st0.p);NCL.ext=st0.cab.map(c=>c.n);NCL.fuseT=0;if(NCL.round===0)ncStartCheck();tone(660,.08,'sine',.05);tone(440,.12,'sine',.05,.08)}
+ const st0=NCL.undo.pop();NCL.coffee--;NCL.s=st0;NCL.ftw=null;NCL.tw=null;NCL.pose=ncPlayerXY(st0.p);NCL.ext=st0.cab.map(c=>c.n);NCL.aext=st0.arc.map(a=>a.n);NCL.fuseT=0;if(NCL.round===0)ncStartCheck();tone(660,.08,'sine',.05);tone(440,.12,'sine',.05,.08)}
 function ncReset(){if(!NCL.on||NCL.lock||busy||D.on)return;ncRestore(NCL.cp);noise(.3,.05);tone(220,.15,'triangle',.05)}
 async function ncFinish(){NCL.lock=true;busy=true;obj('');await wait(400);sfx.chime();climbMusic(null);const r=NCL.doneRes;NCL.doneRes=null;if(r)r()}
 function ncTick(dt){NCL.bumpT-=dt;ncInternTick(dt);ncMaybeTick(dt);if(NCL.red>0)NCL.red=Math.max(0,NCL.red-dt/900);for(const t of NCL.stains)t.a=Math.max(.35,t.a-dt/20000);
  if(NCL.shred.on&&!NCL.lock&&!NCL.paused&&!busy&&!D.on&&!C.on){NCL.shred.z+=NCL.shred.rate*dt/1000;const p=NCL.s.p;if(!NCL.s.dead&&NCL.shred.z>=p.z-(p.hang>=0?-.2:.15)){NCL.s.dead=3;NCL.tw=null;ncDeath(3);return}}
 if(NCL.tw){NCL.tw.t+=dt;if(NCL.tw.t>=NCL.tw.dur){NCL.pose=NCL.tw.b;NCL.tw=null;NCL.slot=null}}
- const s=NCL.s;s.cab.forEach((c,i)=>{const d=c.n-NCL.ext[i];if(Math.abs(d)<.02)NCL.ext[i]=c.n;else NCL.ext[i]+=Math.sign(d)*Math.min(Math.abs(d),dt/170);if(NCL.wob[i]>0)NCL.wob[i]-=dt});if(NCL.btw)for(const[bi,bt]of NCL.btw){bt.t+=dt;if(bt.t>=bt.delay+bt.dur)NCL.btw.delete(bi)}
+ const s=NCL.s;s.cab.forEach((c,i)=>{const d=c.n-NCL.ext[i];if(Math.abs(d)<.02)NCL.ext[i]=c.n;else NCL.ext[i]+=Math.sign(d)*Math.min(Math.abs(d),dt/170);if(NCL.wob[i]>0)NCL.wob[i]-=dt});if(NCL.aext)s.arc.forEach((a,i)=>{const v=NCL.aext[i]??a.n,d=a.n-v;NCL.aext[i]=Math.abs(d)<.02?a.n:v+Math.sign(d)*Math.min(Math.abs(d),dt/150)});if(NCL.ftw)for(const[k,t]of NCL.ftw){t.t+=dt;if(t.t>=t.delay+t.dur)NCL.ftw.delete(k)}
  if(NCL.shake>0)NCL.shake-=dt;
  for(let i=NCL.falls.length-1;i>=0;i--){const f=NCL.falls[i];f.t+=dt;f.vy+=.02*dt;f.y+=f.vy*dt/16;if(f.t>2500)NCL.falls.splice(i,1)}
  for(let i=NCL.fx.length-1;i>=0;i--){const p=NCL.fx[i],k=dt/16;p.t+=dt;p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.12*k;if(p.t>1400)NCL.fx.splice(i,1)}
  const cp=NCL.focus?(NCL.focus.fall?{x:NCL.focus.fall.x,y:NCL.focus.fall.y}:(NCL.focus.stand||ncEntXY(NCL.focus))):(NCL.tw?ncTwPos():NCL.pose),tx=(NCL.focus?cp.x:(NCL.s.OX+3.5)*NBW)-W/2,ty=cp.y-H*0.6;if(!NCL.cam.init){NCL.cam.x=tx;NCL.cam.y=ty;NCL.cam.init=true}const cs=NCL.touring?110:180;NCL.cam.x+=(tx-NCL.cam.x)*Math.min(1,dt/cs);NCL.cam.y+=(ty-NCL.cam.y)*Math.min(1,dt/cs);
- if(NCL.lock||busy||D.on||C.on||NCL.tw||(NCL.btw&&NCL.btw.size))return;
- const on=NCE.standOn(s);if(on>=0&&s.cab[on].n>=3){NCL.wob[on]=200;NCL.fuseT+=dt;if(NCL.fuseT>1500){NCL.fuseT=0;const op=ncPlayerXY(s.p);NCE.tick3(s);const np=ncPlayerXY(s.p);NCL.tw={t:0,dur:120+Math.max(0,(np.y-op.y)/NFH*70),a:op,b:np,arc:0};ncEvents(0);if(s.dead){ncDeath(s.dead);return}ncStartCheck();return}}
+ if(NCL.lock||busy||D.on||C.on||NCL.tw||(NCL.ftw&&NCL.ftw.size))return;
  if(NCL.chk){const t0=performance.now();while(performance.now()-t0<6){const r=NCL.chk.gen.next();if(r.done){const v=r.value;NCL.chk=null;if(v===false){ncCheckmate();return}break}}}
  const d=K.up?0:K.right?1:K.down?2:K.left?3:-1;if(d<0)return;
  ncAct({t:(K.grab&&s.p.hang<0&&(d===0||d===2))?'grab':'mv',d})}
@@ -2696,6 +2702,8 @@ function ncHangSpr(fr,kk='you'){const ck=kk+fr;if(NC_HANG[ck])return NC_HANG[ck]
 function ncDrawPlayer(pp){const x=Math.round(pp.x),y=Math.round(pp.y);
  if(!pp.hang){g.fillStyle='rgba(20,10,20,.3)';g.fillRect(x-5,y-1,11,2);g.drawImage(spr('you',ncDir(pp.f),NCL.tw&&!NCL.tw.arc?((NCL.tw.t/60|0)%2?1:2):0,'stand'),x-9,y-26);return}
  const mv=NCL.tw&&NCL.tw.dur>100;const fr=mv?1+((NCL.tw.t/70|0)%2):(((performance.now()/650)|0)%2?3:4);g.drawImage(ncHangSpr(fr),x-9,y-2)}
+function ncFallOff(k){const t=NCL.ftw&&NCL.ftw.get(k);if(!t)return 0;if(t.t<t.delay)return t.dz*NFH;const q=Math.min(1,(t.t-t.delay)/t.dur);return t.dz*NFH*(1-q*q)}
+function ncFallJit(k){const t=NCL.ftw&&NCL.ftw.get(k);return t&&t.t<t.delay?((Math.random()*3-1.5)|0):0}
 function ncDrawerSeg(bx,by,k,L,n,hot,front){const un=n>=2,t0=Math.round(by+(k-1)*NTH),t1=Math.round(by+Math.min(k,L)*NTH);if(t1<=t0&&!front)return;
  rc(g,OL,bx+1,t0,NBW-2,t1-t0);rc(g,'#8d8676',bx+2,t0,NBW-4,t1-t0);rc(g,'#6b6457',bx+5,t0,NBW-10,t1-t0);
  for(let fy=t0+2;fy+4<=t1-1;fy+=6)rc(g,((fy-by)/6|0)%2?'#e8cf88':'#f4efe6',bx+7,fy,NBW-14,4);
@@ -2710,7 +2718,7 @@ function ncDrawerSeg(bx,by,k,L,n,hot,front){const un=n>=2,t0=Math.round(by+(k-1)
   const dots=Math.max(1,Math.round(L));for(let i=0;i<dots;i++)rc(g,n>=3?'#e2557a':n>=2?'#ff9f43':'#5fb062',bx+NBW/2-dots*2+i*4,pf+4,3,3);
   if(n>=3){g.fillStyle='rgba(226,85,122,.22)';g.fillRect(bx+1,pf,NBW-2,15)}}}
 function ncDrawer(bx,by,L,n,hot){const K=Math.ceil(L-1e-3);for(let k=1;k<=K;k++)ncDrawerSeg(bx,by,k,L,n,hot,k===K)}
-function ncGuide(){const s=NCL.s;if(NCL.tw||NCL.lock||busy||D.on||!NCL.on)return;const p=s.p;const key=p.x+','+p.y+','+p.z+','+p.f+','+p.hang+'|'+s.cab.map(c=>c.n+(c.b?'b':'')).join('');
+function ncGuide(){const s=NCL.s;if(NCL.tw||NCL.lock||busy||D.on||!NCL.on)return;const p=s.p;const key=NCE.key(s);
  if(NCL.gk!==key){NCL.gk=key;NCL.gm=[];for(let d=0;d<4;d++){const t=NCE.clone(s);t.p.f=d;const r=NCE.act(t,{t:'mv',d});if(['walk','climb','down','hang','shimmy'].includes(r))NCL.gm.push({r,d,q:ncPlayerXY(t.p)})}}
  const blink=.55+.25*Math.sin(performance.now()/260);g.globalAlpha=blink;
  for(const m of NCL.gm){const x=Math.round(m.q.x),y=Math.round(m.q.y);
@@ -2726,23 +2734,23 @@ function ncRender(){const s=NCL.s,sp=ncSprites();g.setTransform(1,0,0,1,0,0);g.c
  g.setTransform(1,0,0,1,-cx+shx,-cy+shy);
  const pp=NCL.tw?ncTwPos():NCL.pose,P0=s.p,PS=(NCL.tw&&NCL.slot)?NCL.slot:P0;
  const prx=pp.x-10,pry=pp.hang?pp.y-2:pp.y-30,prw=20,prh=32;
- const grab=(K.grab&&!NCL.lock&&P0.hang<0)?NCE.grabT(s):-1,bgrab=(K.grab&&!NCL.lock&&NCE.grabBox(s))?NCE.I(s,P0.x,P0.y+1,P0.z):-1;const BTW=new Map();if(NCL.btw)NCL.btw.forEach((bt,bi)=>{const c=s.boxes[bi];if(c>=0)BTW.set(c,bt)});
+ const grab=(K.grab&&!NCL.lock&&P0.hang<0)?NCE.grabT(s):-1,agrab=(K.grab&&!NCL.lock&&P0.hang<0)?NCE.grabA(s):-1;
  let drawn=false;const drawP=()=>{if(drawn)return;drawn=true;ncDrawPlayer(pp)};
  const SEG=new Map();s.cab.forEach((c,ci)=>{const L=NCL.ext[ci];if(c.b||L<=0.02)return;const K=Math.ceil(L-1e-3);for(let k=1;k<=K;k++){const key=(c.y-k)*1000+c.z;if(!SEG.has(key))SEG.set(key,[]);SEG.get(key).push([ci,k,K])}});
  const ENT=new Map(),addE=(y,z,fn)=>{const k=y*1000+z;if(!ENT.has(k))ENT.set(k,[]);ENT.get(k).push(fn)};
  for(const d of NCL.idr){const K=Math.ceil(d.L-1e-3);if(K<1)continue;addE(d.y-K,d.z,()=>{const[bx0,by0]=ncBlockXY(d.x,d.y,d.z),wb=d.wob?((Math.random()*3-1.5)|0):0;ncDrawer(bx0+wb,by0,d.L,d.n,false)})}
  for(const e of NCL.ents){if(!e.alive||e.fall)continue;const sl=e.stand&&!e.hang?{y:e.pos.y-2,z:e.pos.z}:ncEntSlot(e);addE(sl.y,sl.z,()=>ncDrawEnt(e))}
- const drawSeg=(y,z)=>{const L0=SEG.get(y*1000+z);if(!L0)return;for(const[ci,k,K]of L0){const c=s.cab[ci],[bx0,by0]=ncBlockXY(c.x,c.y,c.z),wb=NCL.wob[ci]>0?((Math.random()*3-1.5)|0):0;g.globalAlpha=1;ncDrawerSeg(bx0+wb,by0,k,NCL.ext[ci],c.n,ci===grab,k===K)}};
+ const drawSeg=(y,z)=>{const L0=SEG.get(y*1000+z);if(!L0)return;for(const[ci,k,K]of L0){const c=s.cab[ci],[bx0,by1]=ncBlockXY(c.x,c.y,c.z),by0=by1-ncFallOff('c'+ci),wb=(NCL.wob[ci]>0?((Math.random()*3-1.5)|0):0)+ncFallJit('c'+ci);g.globalAlpha=1;ncDrawerSeg(bx0+wb,by0,k,NCL.ext[ci],c.n,ci===grab,k===K)}};
  for(let y=s.YD-1;y>=0;y--){for(let z=0;z<s.ZD;z++){
-   for(let x=0;x<s.W;x++){const i=(z*s.YD+y)*s.W+x,v=s.g[i];if(!v)continue;if(v===5)continue;let[bx,by]=ncBlockXY(x,y,z);
-    if(v===7){const bt=BTW.get(i);if(bt){const k=Math.max(0,Math.min(1,(bt.t-bt.delay)/bt.dur)),e2=bt.fall?k*k:(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2),[ox,oy]=ncBlockXY(bt.fx,bt.fy,bt.fz);if(bt.t<bt.delay){bx=ox;by=oy}else{bx=ox+(bx-ox)*e2;by=oy+(by-oy)*e2}bx=Math.round(bx);by=Math.round(by)}}
+   for(let x=0;x<s.W;x++){const i=(z*s.YD+y)*s.W+x,v=s.g[i];if(!v)continue;if(v===5)continue;let ai=-1,A=null;if(v===7||v===8){ai=s.aid[i]-1;A=s.arc[ai];if(v===7&&A.n===1)continue}
+    let[bx,by]=A?ncBlockXY(A.x,A.y-Math.min(2,NCL.aext&&NCL.aext[ai]!=null?NCL.aext[ai]:A.n)/2,A.z):ncBlockXY(x,y,z);{const fk=A?'a'+ai:v===4?'c'+(s.cid[i]-1):null;if(fk){by=Math.round(by-ncFallOff(fk));bx+=ncFallJit(fk)}}
     if(bx-cx>W+4||bx-cx<-NBW-4||by-cy>H+NFH+40||by-cy<-NFH-NTH-8)continue;
     const front=drawn&&y<PS.y&&z>=PS.z&&(bx<prx+prw&&bx+NBW>prx&&by-NTH<pry+prh&&by+NFH>pry);if(front)g.globalAlpha=.38;
     const above=NCE.get(s,x,y,z+1);let ci=-1,c=null;if(v===4){ci=s.cid[i]-1;c=s.cab[ci]}
-    const tp=v===4?(((x*7+y*3+z*5)%4===0)?sp.ctopP:sp.ctop):v===2?sp.rtop:v===6?sp.ktop:v===7?sp.btop:sp.stop;
-    if(!above||above===5){g.drawImage(tp,bx,by-NTH);if(NCE.get(s,x,y+1,z+1)&&NCE.get(s,x,y+1,z+1)!==5){g.fillStyle='rgba(15,10,25,.38)';g.fillRect(bx+1,by-NTH+1,NBW-2,3)}
+    const tp=v===4?(((x*7+y*3+z*5)%4===0)?sp.ctopP:sp.ctop):v===2?sp.rtop:A?sp.btop:sp.stop;
+    if(!above||above===5){if(A&&A.n===1&&NCE.get(s,x,A.y,z+1))g.drawImage(tp,0,NTH/2,NBW,NTH/2+1,bx,by-NTH/2,NBW,NTH/2+1);else g.drawImage(tp,bx,by-NTH);if(NCE.get(s,x,y+1,z+1)&&NCE.get(s,x,y+1,z+1)!==5){g.fillStyle='rgba(15,10,25,.38)';g.fillRect(bx+1,by-NTH+1,NBW-2,3)}
      const lv=z+1-P0.z;if(lv<0){g.fillStyle=`rgba(15,10,25,${Math.min(.5,-lv*.14)})`;g.fillRect(bx,by-NTH,NBW,NTH)}else if(lv===0){g.fillStyle='rgba(255,236,170,.10)';g.fillRect(bx+1,by-NTH+1,NBW-2,NTH-1)}}
-    g.drawImage(v===4?(c.b?sp.cbroke:(NCL.ext[ci]>0.05?sp.chole:sp.cfront)):v===2?sp.rfront:v===6?sp.kfront:v===7?sp.bfront:sp.sfront,bx,by);if(v===7){ptxt(g,'FILES',bx+9,by+7,'#5a3a22');if(bgrab===i){rc(g,'#ffd36b',bx,by,NBW,1);rc(g,'#ffd36b',bx,by+NFH,NBW,1);rc(g,'#ffd36b',bx,by,1,NFH);rc(g,'#ffd36b',bx+NBW-1,by,1,NFH)}}
+    g.drawImage(v===4?(c.b?sp.cbroke:(NCL.ext[ci]>0.05?sp.chole:sp.cfront)):v===2?sp.rfront:A?sp.bfront:sp.sfront,bx,by);if(A){ptxt(g,'ARCHIVE',bx+2,by+6,'#5a3a22');if(agrab===ai){rc(g,'#ffd36b',bx,by,NBW,1);rc(g,'#ffd36b',bx,by+NFH,NBW,1);rc(g,'#ffd36b',bx,by,1,NFH);rc(g,'#ffd36b',bx+NBW-1,by,1,NFH)}}
     if(v===2&&((performance.now()/500+x+y*2+z)|0)%5===0)rc(g,'#ff5a5a',bx+5,by+7,2,1);
     const dk=Math.min(.5,Math.max(0,(y-P0.y)*.07))+Math.min(.35,Math.max(0,(P0.z-z-3)*.05));if(dk>0&&!front){g.fillStyle=`rgba(15,10,25,${dk})`;g.fillRect(bx,by-(above&&above!==5?0:NTH),NBW,NFH+(above&&above!==5?0:NTH)+1)}
     if(c&&!c.b){const L=NCL.ext[ci];if(c.n===0&&L<=0.02&&ci===grab){rc(g,'#ffd36b',bx,by,NBW,1);rc(g,'#ffd36b',bx,by+NFH,NBW,1);rc(g,'#ffd36b',bx,by,1,NFH);rc(g,'#ffd36b',bx+NBW-1,by,1,NFH)}}
@@ -2764,7 +2772,7 @@ function ncRender(){const s=NCL.s,sp=ncSprites();g.setTransform(1,0,0,1,0,0);g.c
  g.setTransform(1,0,0,1,0,0);
  if(NCL.red>0){g.fillStyle=`rgba(200,20,40,${NCL.red*.35})`;g.fillRect(0,0,W,H)}
  if(NCL.shred.on){const d=Math.max(0,Math.round(NCL.s.p.z-NCL.shred.z));const ys=-NCL.shred.z*NFH-P0.y*NTH-cy;if(ys>H+2){g.fillStyle='rgba(13,10,20,.8)';g.fillRect(W/2-34,H-30,68,11);g.fillStyle=d<3?'#ff6b6b':'#c8c8d0';g.font='9px DotGothic16, monospace';g.fillText('▼ SHREDDER '+d,W/2-30,H-29)}}
- const fl=Math.min(5,NCL.floor+1),rn=NC_RNAME[NCL.round],tw=rn.length*4;rc(g,OL,4,H-17,tw+38,13);rc(g,'#2a2233',5,H-16,tw+36,11);ptxt(g,rn,8,H-13,'#fff4c9');ptxt(g,'FL '+fl,tw+16,H-13,'#ffd36b');
+ const fl=Math.min(NCL.goal,NCL.floor+1),rn=NC_RNAME[NCL.round],tw=rn.length*4;rc(g,OL,4,H-17,tw+38,13);rc(g,'#2a2233',5,H-16,tw+36,11);ptxt(g,rn,8,H-13,'#fff4c9');ptxt(g,'FL '+fl,tw+16,H-13,'#ffd36b');
  for(let i=0;i<5;i++){const x=W-14-i*11,y=H-15,on=i<NCL.coffee;rc(g,OL,x-1,y-1,9,11);rc(g,on?'#f4efe6':'#5a5466',x,y,7,9);rc(g,on?'#6b3a1e':'#3a3442',x+1,y+1,5,2);rc(g,on?'#f4efe6':'#5a5466',x+7,y+3,2,3)}}
 
 async function climbFrom(n){EP++;D.on=false;hideDlg();C.on=false;chEl.style.display='none';drumOff();busy=true;$('title').style.display='none';$('card').style.display='none';if(!st.name)st.name='Kim';

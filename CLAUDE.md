@@ -58,16 +58,18 @@ Intern → Marketing Associate → Team Lead → Marketing Manager → Head of M
 
 Camera faces the wall like Catherine (behind the intern, wall rises away). Real-time, grid-snapped.
 - Walk into anything one block high to climb it; step down one; no jumping.
-- **Cabinets never move. Their drawers do.** Face a cabinet, hold **Z + ↓** to pull the drawer out one more space (max 3), **Z + ↑** to push it in. Pulling moves you back a step; with nothing behind you, you hang from the edge.
-  - Out 1: stable. Out 2: breaks when you step off (one-way). Out 3: breaks ~1.5 s after you step on.
-- **Archive boxes** (Round 2+): push/pull like drawers, but a box needs something **directly** under it; remove what's underneath and the box (and anything stacked on it) drops. Falling boxes crush.
-- **Cheap desks** (Round 2+): hold you once, crumble when you step off.
+- **Bolted cabinets** (beige, bolts at the feet): never pushed or pulled as a whole, but they **fall** if whatever is under them is taken away (drawers come down with them).
+- **Drawers:** face a cabinet, hold **Z + ↓** to pull the drawer out one more space (max **2**), **Z + ↑** to push it in. Pulling moves you back a step; with nothing behind you, you hang from the edge.
+  - Out 1: stable. Out 2: unstable, breaks when you step off (one-way). Anything resting on a drawer falls when it breaks.
+- **Archive drawers** (cardboard, "ARCHIVE"): the whole unit pulls out, never its drawers. Z + ↓ once: **half out** (a step; what's on top stays; can be pushed back). Z + ↓ again: **all the way out** (it sits one space forward, everything on top drops one; can't be pushed back).
+- Everything except server racks and floor slabs obeys gravity; a falling piece crushes you.
 - Hanging: only off the **front** edge. ← → shimmy, ↑ climb, ↓ let go. No side or back hanging; back walls are solid.
 - **Shredder** (Rounds 2–3) rises in real time; caught = restart that floor. It drops back below you on each new floor and speeds up when an intern dies.
 - **Undo:** X, 5 coffees per round. **Reset:** R.
 - **Probation only:** a background check detects when you've made the floor impossible; Rico stops you, explains why, and resets for free.
-- Walls stay flush unless a gap has a purpose (e.g. a box hiding a cabinet behind it).
-- Floors live in `NC_FLOORS` (Probation) and `NC_ROUNDS` (all three rounds) as layer strings: `C` cabinet, `R` server rack (fixed), `K` cheap desk, `B` archive box, `.` empty.
+- Walls stay flush unless a gap has a purpose. No pieces that don't serve the route.
+- Section heights (pieces to climb before the next safe break): Probation short tutorial (4 sections), Performance Review about 5 (4 sections), The Final Rung building to 10+ on the last (3 sections).
+- Floors live in `NC_FLOORS` (Probation) and `NC_ROUNDS` (all three rounds) as layer strings: `C` cabinet, `R` server rack (fixed), `B` archive drawer, `.` empty. (Cheap desks were removed.)
 
 **After any change to climb rules or floors:**
 ```
