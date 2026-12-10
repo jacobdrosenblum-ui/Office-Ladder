@@ -1,0 +1,85 @@
+# Office Ladder: notes for Claude
+
+Read this before doing anything. It's how the owner works, what the story is, and how the code is laid out.
+
+## Who you're working with
+
+The owner (Jacob) designs the game and writes the story. Claude writes all the code. He is not a programmer and is new to GitHub, so explain things in plain words and never assume he knows git, code, or tooling terms.
+
+## Working rules (follow every time)
+
+1. **Talk first, then build.** For new scenes, quests, mechanics or dialogue, propose the text/design first and wait for approval ("okay go", "do it", "yes"). Then build, then test.
+2. **Only change what he mentions.** Don't "improve" other things on the side. If you notice a problem elsewhere, mention it, don't fix it unasked.
+3. **Always deliver the debug build** (`index.html`, with the debug menu) unless he asks for the official one. Keep `official/index.html` rebuilt and in sync quietly (`python3 build_official.py`).
+4. **Keep his wording.** When he writes lines, use them nearly verbatim. Keep the crude humor, swearing and dark jokes. Never PG-ify.
+5. **Flag lore contradictions.** If an idea clashes with established story (below), say so before building, with a suggested fix.
+6. **Dialogue style:**
+   - Actions go in `*asterisks*` (in code: `say('', 'text')` renders as an action, or `'(He leans in.) Line'` inside a spoken line).
+   - Hesitant / stuttering speech ("...s-so... many...") is only for **Maybe, Kevin and Ricky**.
+   - NPCs get new lines each day; don't repeat a day's lines on another day.
+   - Lore is hinted, never announced. Don't spoon-feed quests or explain jokes.
+   - Use the person's word for things; avoid "he" in group reaction lines when the subject is unknown (e.g. Tom's emails).
+7. **Visuals must be visible.** If something happens, the camera must show it.
+8. **Test before delivering.** Play the change in a headless browser (Playwright + Chrome) and check for errors. For climb changes, run the floor checker (below).
+9. **Undecided items — don't change unless asked:** replacing the office music, Sunny's arms build-up.
+
+## The story so far
+
+**Tone:** looks light and nostalgic like Earthbound; dark humor and dark undertones underneath; sudden Hotline Miami-style gore.
+
+**The company:** a holding group of **branding, marketing and events agencies**, run by **Sammie** (the CEO). Floor 18 is where all three teams sit. The player is an unpaid intern climbing toward CEO, one chapter per promotion:
+Intern → Marketing Associate → Team Lead → Marketing Manager → Head of Marketing → CEO.
+
+**Prologue:** coffee-shop interview with **Susie** (HR, goes off script), then the hiring call. **Mom** texts and calls, proud, never understands the job.
+
+**Chapter 1, Intern (done):** the first week on Floor 18, side quests, the vote and the Reaper, then six months later, **Ladder Day**.
+
+**Ladder Day:** three rounds climbing towers of office furniture: Probation (tutorial), Performance Review, The Final Rung. Host is **Rico** with a megaphone. Six other interns climb their own towers off-screen: **Maybe, Priya, Jin** (left), **Marco, Chad, Ellie** (right). All of them are being tested, same as the player.
+- Deaths (fixed): Round 2 — **Ellie** (floor 3, full first-time scene), **Jin** (floor 5). Round 3 — **Chad** (floor 1, rushing, "MOVE!"), **Marco** (floor 3, mid-sentence), **Priya** (floor 5, silent).
+- Each death: the camera cuts to them mid-climb; they step onto an unsteady piece (a drawer pulled out too far), it gives way, they fall into the shredder.
+- **Maybe** survives. There is no "help Maybe" choice (it was removed on purpose — don't bring it back).
+- Ending: door marked "ASSOCIATE", marching band, "Two associates." The player's shoes are red.
+
+**Chapter 2, Marketing Associate:** opens with a backstory cutscene (player not present) in Sammie's office. Sammie smokes a cigar; **Sebion** (Seb's dad, golf obsessed) sits across. Gross sales are the highest ever, but Sammie says the companies under him waste money, so a **merger** is coming with job cuts. He wants a new yacht for his mistress **Mercedez**. Seb ("Sebastian, floor eighteen") is protected because of his dad. Ends on "Send me the list of floors." The music for this scene is the `boss` track.
+
+**Floor 18 cast (Chapter 1):** Sunny, Rico, Gloria (policies, forms), Seb (headset, "bro", nepo hire), Pam (always on a call, chewing), Jessy (calls HR on everyone), Lucky (Jessy's friend), Wool (looks at people weird), Mitch (conspiracies; fish → acai), Tom (asleep until coffee; now replies "+1" to everything), Hayin (id `yahan`; handles Will's email, Will has none), Happy, Molly (plants, on the other side of the world), Mr. Lim (been here since 2009), Leo (donation jar), Kevin and Ricky (hesitant speech), Maybe.
+
+## How the game is built
+
+- **One self-contained file:** `index.html` (~12 MB) holds all code, pixel art and music (base64 audio). It is the source of truth.
+- `official/index.html` is generated from it by `build_official.py` (strips the debug menu and test hooks). Never edit the official file by hand.
+- Canvas is 320×192, scaled up. Font for tags is a tiny pixel font (`ptxt`); dialogue uses DotGothic16.
+- Sections inside `index.html` are marked with `/* ---------- name ---------- */` comments. Key ones: characters, audio, UI (dialogue/choices/phone), office floor, cast lines, side quests, chapter 1 parts 2–5, Chapter 2 cold open, **NEW Ladder Day climb**, music, input, title.
+- The older section `/* ---------- Ladder Day: the climb ---------- */` (`ladderClimbOld`, `LD`, `STG`) is the **previous** climb and is no longer used. The live climb is the **NEW Ladder Day climb** section (`NCL` state, `NCE` engine, `ladderClimb()`).
+- Dialogue helpers: `say(speaker, 'text |pause |pause')`, `ask(...)`, `choose(...)`. Saves: `snapSave()/restoreSave()` and `autoSave(phase)`.
+- Debug hooks (debug build only): `window.OL` and `window.OLT` (`use`, `talk`, `tp`) for automated play-testing.
+
+## The Ladder Day climb (rules — keep them consistent)
+
+Camera faces the wall like Catherine (behind the intern, wall rises away). Real-time, grid-snapped.
+- Walk into anything one block high to climb it; step down one; no jumping.
+- **Cabinets never move. Their drawers do.** Face a cabinet, hold **Z + ↓** to pull the drawer out one more space (max 3), **Z + ↑** to push it in. Pulling moves you back a step; with nothing behind you, you hang from the edge.
+  - Out 1: stable. Out 2: breaks when you step off (one-way). Out 3: breaks ~1.5 s after you step on.
+- **Archive boxes** (Round 2+): push/pull like drawers, but a box needs something **directly** under it; remove what's underneath and the box (and anything stacked on it) drops. Falling boxes crush.
+- **Cheap desks** (Round 2+): hold you once, crumble when you step off.
+- Hanging: only off the **front** edge. ← → shimmy, ↑ climb, ↓ let go. No side or back hanging; back walls are solid.
+- **Shredder** (Rounds 2–3) rises in real time; caught = restart that floor. It drops back below you on each new floor and speeds up when an intern dies.
+- **Undo:** X, 5 coffees per round. **Reset:** R.
+- **Probation only:** a background check detects when you've made the floor impossible; Rico stops you, explains why, and resets for free.
+- Walls stay flush unless a gap has a purpose (e.g. a box hiding a cabinet behind it).
+- Floors live in `NC_FLOORS` (Probation) and `NC_ROUNDS` (all three rounds) as layer strings: `C` cabinet, `R` server rack (fixed), `K` cheap desk, `B` archive box, `.` empty.
+
+**After any change to climb rules or floors:**
+```
+python3 tools/extract_engine.py
+node tools/check_floors.js
+```
+Every floor must be solvable from any column you can arrive at.
+
+## Delivering a change
+
+1. Edit `index.html`.
+2. `python3 build_official.py`
+3. Test (headless browser play-through; floor checker for climb changes).
+4. Commit and push to `main` with a plain-language message. He's fine with changes going straight to `main`.
+5. Tell him what changed in plain words, and point him to the debug build.
