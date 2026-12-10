@@ -2815,7 +2815,7 @@ function ncRender(){const s=NCL.s,sp=ncSprites();g.setTransform(1,0,0,1,0,0);g.c
      const lv=z+1-P0.z;if(lv<0){g.fillStyle=`rgba(15,10,25,${Math.min(.5,-lv*.14)})`;g.fillRect(bx,by-NTH,NBW,NTH)}else if(lv===0){g.fillStyle='rgba(255,236,170,.10)';g.fillRect(bx+1,by-NTH+1,NBW-2,NTH-1)}}
     g.drawImage(v===4?(c.b?sp.cbroke:(NCL.ext[ci]>0.05?sp.chole:sp.cfront)):v===2?sp.rfront:A?sp.bfront:sp.sfront,bx,by);if(A){ptxt(g,'ARCHIVE',bx+2,by+6,'#5a3a22');if(agrab===ai){rc(g,'#ffd36b',bx,by,NBW,1);rc(g,'#ffd36b',bx,by+NFH,NBW,1);rc(g,'#ffd36b',bx,by,1,NFH);rc(g,'#ffd36b',bx+NBW-1,by,1,NFH)}}
     if(v===2&&((performance.now()/500+x+y*2+z)|0)%5===0)rc(g,'#ff5a5a',bx+5,by+7,2,1);
-    if(v===3&&!above&&s.fl[i]<=NCL.floor&&NCE.get(s,x,y-1,z)!==3){const k0=y*1000+z;if(!RAILS.has(k0))RAILS.set(k0,[]);RAILS.get(k0).push([bx,by,x,NCE.get(s,x+1,y,z)!==3])}
+
     const dk=Math.min(.5,Math.max(0,(y-P0.y)*.07))+Math.min(.35,Math.max(0,(P0.z-z-3)*.05));if(dk>0&&!front){g.fillStyle=`rgba(15,10,25,${dk})`;g.fillRect(bx,by-(above&&above!==5?0:NTH),NBW,NFH+(above&&above!==5?0:NTH)+1)}
     if(c&&!c.b){const L=NCL.ext[ci];if(c.n===0&&L<=0.02&&ci===grab){rc(g,'#ffd36b',bx,by,NBW,1);rc(g,'#ffd36b',bx,by+NFH,NBW,1);rc(g,'#ffd36b',bx,by,1,NFH);rc(g,'#ffd36b',bx+NBW-1,by,1,NFH)}}
     g.globalAlpha=1}
