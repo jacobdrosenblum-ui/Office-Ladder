@@ -35,7 +35,10 @@ Intern → Marketing Associate → Team Lead → Marketing Manager → Head of M
 **Chapter 1, Intern (done):** the first week on Floor 18, side quests, the vote and the Reaper, then six months later, **Ladder Day**.
 
 **Ladder Day:** three rounds climbing towers of office furniture: Probation (tutorial), Performance Review, The Final Rung. Host is **Rico** with a megaphone. Six other interns climb their own towers off-screen: **Maybe, Priya, Jin** (left), **Marco, Chad, Ellie** (right). All of them are being tested, same as the player.
-- Deaths (fixed): Round 2 — **Ellie** (floor 3, full first-time scene), **Jin** (floor 4, the last). Round 3 — **Chad** (floor 1, rushing, "MOVE!"), **Marco** (floor 2, mid-sentence), **Priya** (floor 3, the last, silent).
+- Fixed cast: 7 interns including the player. Round 2 kills 3, Round 3 kills 2; the player and Maybe are the last ones standing.
+- Deaths (fixed): Round 2 — **Ellie** (floor 2, short first-time scene), **Jin** (floor 3), **Chad** (floor 4, rushing, "MOVE!"). Round 3 — **Priya** (floor 1, silent), **Marco** (floor 3, about 60% up, cut off mid-joke: "Hey, after this, do you want to—").
+- Deaths are fast (about 2–3 seconds of camera cut, reactions as speech bubbles, no dialogue boxes except Ellie's first beat). Each one: the intern tumbles into the shredder, a blood geyser, red flash, screen shake, and blood rains onto the player's climb.
+- Surviving interns climb their own towers and are already waiting at the top landing when the player arrives (no teleporting).
 - Each death: the camera cuts to them mid-climb; they step onto an unsteady piece (a drawer pulled out too far), it gives way, they fall into the shredder.
 - **Maybe** survives. There is no "help Maybe" choice (it was removed on purpose — don't bring it back).
 - Ending: door marked "ASSOCIATE", marching band, "Two associates." The player's shoes are red.
@@ -66,9 +69,10 @@ Camera faces the wall like Catherine (behind the intern, wall rises away). Real-
 - Hanging: only off the **front** edge. ← → shimmy, ↑ climb, ↓ let go. No side or back hanging; back walls are solid.
 - **Shredder** (Rounds 2–3) rises in real time; caught = restart that floor. It drops back below you on each new floor and speeds up when an intern dies.
 - **Reset:** R puts the floor back (no undo; the coffee undo was removed).
+- **Guardrail:** every floor slab has a yellow-and-black rail on its front edge once reached. You can't step, hang or pull your way back off a cleared floor. Every floor reached is a checkpoint.
 - **Probation only:** a background check detects when you've made the floor impossible; Rico stops you, explains why, and resets for free.
 - Walls stay flush unless a gap has a purpose. No pieces that don't serve the route.
-- Section heights (pieces to climb before the next safe break): Probation short tutorial (4 sections), Performance Review 5 high (4 sections), The Final Rung 8, 9 and 11 high (3 sections). Tall sections are puzzle walls stacked on top of each other with a ledge between them (no checkpoint on the ledge).
+- Section heights (pieces to climb before the next safe break): Probation short tutorial (4 sections), Performance Review 5 high (4 sections), The Final Rung 8, 9 and 11 high (3 sections). Each floor is one continuous wall that steps back into the depth (Catherine style), no deep mid-wall ledges. Routes cross the whole width of the wall (drop a stack on one side, cross, climb the other side). Shredder rate: Round 2 .085, Round 3 .07 (taller floors).
 - Floors live in `NC_FLOORS` (Probation) and `NC_ROUNDS` (all three rounds) as layer strings: `C` cabinet, `R` server rack (fixed), `B` archive drawer, `.` empty. (Cheap desks were removed.)
 
 **After any change to climb rules or floors:**
