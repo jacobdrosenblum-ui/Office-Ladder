@@ -64,12 +64,12 @@ Camera faces the wall like Catherine (behind the intern, wall rises away). Real-
 - **Bolted cabinets** (beige, bolts at the feet): never pushed or pulled as a whole, but they **fall** if whatever is under them is taken away (drawers come down with them).
 - **Drawers:** face a cabinet, hold **Z + ↓** to pull the drawer out one more space (max **2**), **Z + ↑** to push it in. Pulling moves you back a step; with nothing behind you, you hang from the edge.
   - Out 1: stable. Out 2: unstable, breaks when you step off (one-way). Anything resting on a drawer falls when it breaks.
-- **Archive drawers** (cardboard, "ARCHIVE"): the whole unit pulls out, never its drawers. Z + ↓ once: **half out** (a step; what's on top stays; can be pushed back). Z + ↓ again: **all the way out** (it sits one space forward, everything on top drops one; can't be pushed back).
+- **Archive drawers** (cardboard, "ARCHIVE"): the whole unit pulls out, never its drawers. Each Z + ↓ slides it one space toward you, and every archive lined up directly behind it (same height) comes along like a chain. Whatever was stacked above the emptied space drops. Example: stack A3/A2/A1, pull A1 → A2 and A3 drop; pull A1 again → A2 comes out with it, A3 drops to the ground. **Archives can never be pushed back.** A cabinet behind an archive stops the chain.
 - Everything except server racks and floor slabs obeys gravity; a falling piece crushes you.
 - Hanging: only off the **front** edge. ← → shimmy, ↑ climb, ↓ let go. No side or back hanging; back walls are solid.
 - **Shredder** (Rounds 2–3) rises in real time; caught = restart that floor. It drops back below you on each new floor and speeds up when an intern dies.
 - **Reset:** R puts the floor back (no undo; the coffee undo was removed).
-- **Guardrail:** every floor slab has a yellow-and-black rail on its front edge once reached. You can't step, hang or pull your way back off a cleared floor. Every floor reached is a checkpoint.
+- **No going back:** once you reach a floor slab you can't step, hang or pull your way back off its front edge. This is invisible (no rail is drawn; Jacob didn't want one). Every floor reached is a checkpoint.
 - **Probation only:** a background check detects when you've made the floor impossible; Rico stops you, explains why, and resets for free.
 - Walls stay flush unless a gap has a purpose. No pieces that don't serve the route.
 - Section heights (pieces to climb before the next safe break): Probation short tutorial (4 sections), Performance Review 5 high (4 sections), The Final Rung 8, 9 and 11 high (3 sections). Each floor is one continuous wall that steps back into the depth (Catherine style), no deep mid-wall ledges. Routes cross the whole width of the wall (drop a stack on one side, cross, climb the other side). Shredder rate: Round 2 .085, Round 3 .07 (taller floors).
