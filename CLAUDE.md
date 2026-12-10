@@ -35,7 +35,7 @@ Intern → Marketing Associate → Team Lead → Marketing Manager → Head of M
 **Chapter 1, Intern (done):** the first week on Floor 18, side quests, the vote and the Reaper, then six months later, **Ladder Day**.
 
 **Ladder Day:** three rounds climbing towers of office furniture: Probation (tutorial), Performance Review, The Final Rung. Host is **Rico** with a megaphone. Six other interns climb their own towers off-screen: **Maybe, Priya, Jin** (left), **Marco, Chad, Ellie** (right). All of them are being tested, same as the player.
-- Deaths (fixed): Round 2 — **Ellie** (floor 3, full first-time scene), **Jin** (floor 5). Round 3 — **Chad** (floor 1, rushing, "MOVE!"), **Marco** (floor 3, mid-sentence), **Priya** (floor 5, silent).
+- Deaths (fixed): Round 2 — **Ellie** (floor 3, full first-time scene), **Jin** (floor 4, the last). Round 3 — **Chad** (floor 1, rushing, "MOVE!"), **Marco** (floor 2, mid-sentence), **Priya** (floor 3, the last, silent).
 - Each death: the camera cuts to them mid-climb; they step onto an unsteady piece (a drawer pulled out too far), it gives way, they fall into the shredder.
 - **Maybe** survives. There is no "help Maybe" choice (it was removed on purpose — don't bring it back).
 - Ending: door marked "ASSOCIATE", marching band, "Two associates." The player's shoes are red.
@@ -65,10 +65,10 @@ Camera faces the wall like Catherine (behind the intern, wall rises away). Real-
 - Everything except server racks and floor slabs obeys gravity; a falling piece crushes you.
 - Hanging: only off the **front** edge. ← → shimmy, ↑ climb, ↓ let go. No side or back hanging; back walls are solid.
 - **Shredder** (Rounds 2–3) rises in real time; caught = restart that floor. It drops back below you on each new floor and speeds up when an intern dies.
-- **Undo:** X, 5 coffees per round. **Reset:** R.
+- **Reset:** R puts the floor back (no undo; the coffee undo was removed).
 - **Probation only:** a background check detects when you've made the floor impossible; Rico stops you, explains why, and resets for free.
 - Walls stay flush unless a gap has a purpose. No pieces that don't serve the route.
-- Section heights (pieces to climb before the next safe break): Probation short tutorial (4 sections), Performance Review about 5 (4 sections), The Final Rung building to 10+ on the last (3 sections).
+- Section heights (pieces to climb before the next safe break): Probation short tutorial (4 sections), Performance Review 5 high (4 sections), The Final Rung 8, 9 and 11 high (3 sections). Tall sections are puzzle walls stacked on top of each other with a ledge between them (no checkpoint on the ledge).
 - Floors live in `NC_FLOORS` (Probation) and `NC_ROUNDS` (all three rounds) as layer strings: `C` cabinet, `R` server rack (fixed), `B` archive drawer, `.` empty. (Cheap desks were removed.)
 
 **After any change to climb rules or floors:**

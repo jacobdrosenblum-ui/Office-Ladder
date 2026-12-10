@@ -27,12 +27,12 @@ Each build is a single self-contained file: code, pixel art and music are all in
 **Ladder Day climb**
 - Walk into anything one block high to climb it.
 - Face a cabinet, hold **Z + ↓** to pull its drawer out, **Z + ↑** to push it in.
-  Out once: safe. Out twice: breaks when you step off. Out three times: breaks fast.
-- **Archive boxes** (Round 2+): push and pull them the same way. They need something directly
-  under them, so pulling one out from below drops everything above it.
-- **Cheap desks** (Round 2+): hold you once, then crumble when you step off.
+  Out once: safe. Out twice: breaks when you step off.
+- Cabinets are bolted down, but they fall if what's under them is pulled away.
+- **Archive drawers:** Z + ↓ once pulls one halfway out (a step). Again pulls it all the way out,
+  and everything on top of it drops one.
 - At a ledge, **↓** lets you hang. While hanging: **← →** shimmy, **↑** climb, **↓** let go.
-- **X:** undo (5 coffees per round). **R:** reset the floor.
+- **R:** reset the floor.
 
 ## Building
 
