@@ -2395,30 +2395,30 @@ const NC_FLOORS=[
  [".......",".......",".......","RRRBRRR","RRRCRRR"]]}
 ];
 const NC_ROUNDS=[NC_FLOORS,[
-{d:8,h:5,L:[
- [".......",".......",".......",".......",".......",".......","RBRRBBC","CCCCBCC"],
- [".......",".......",".......",".......",".......",".......","BBBBBRB","BCBCBCC"],
- [".......",".......",".......",".......",".......",".......","BBBBBBB","BCBCBBB"],
- [".......",".......",".......",".......",".......",".......","CBBBBRC","CCCCCCC"],
- [".......",".......",".......",".......",".......",".......","RCBCBBC","CCCCCCC"]]},
-{d:8,h:5,L:[
- [".......",".......",".......",".......",".......",".......","BRRCBBB","CCCCCCC"],
- [".......",".......",".......",".......",".......",".......","CRBBBBB","CCCCBCC"],
- [".......",".......",".......",".......",".......",".......","BBBRCBC","CCCCBCB"],
- [".......",".......",".......",".......",".......",".......","BBBCCBC","CCCCCCC"],
- [".......",".......",".......",".......",".......",".......","CBCBRRC","CCCCCCC"]]},
 {d:9,h:5,L:[
- [".......",".......",".......",".......",".......",".......",".......","BRCRRCB","CCBCBCB"],
- [".......",".......",".......",".......",".......",".......",".......","BCCBBCB","CBBCBCB"],
- [".......",".......",".......",".......",".......",".......",".......","CBBBBCB","CBCBCCC"],
- [".......",".......",".......",".......",".......",".......",".......","BCCBBRB","CCCCCCC"],
- [".......",".......",".......",".......",".......",".......",".......","BBBBBBB","CCCCCCC"]]},
-{d:8,h:5,L:[
- [".......",".......",".......",".......",".......",".......","BCCCBBB","CCCCCCC"],
- [".......",".......",".......",".......",".......",".......","CBBBBCC","CBCBBBC"],
- [".......",".......",".......",".......",".......",".......","BCBRCCC","CBBCBCC"],
- [".......",".......",".......",".......",".......",".......","CBCCRBC","CCCCCCC"],
- [".......",".......",".......",".......",".......",".......","CBRCBBB","CCCCCCC"]]}],[
+ [".......",".......",".......",".......",".......",".......",".......","CBCCRBC","RRBRRCB"],
+ [".......",".......",".......",".......",".......",".......",".......","BBRR.BR","BCBBBBR"],
+ [".......",".......",".......",".......",".......",".......",".......",".BBBRBB","BBBRRRB"],
+ [".......",".......",".......",".......",".......",".......",".......","CC.....","RRRRRBR"],
+ [".......",".......",".......",".......",".......",".......",".......","RC.....","CRRBBBB"]]},
+{d:9,h:5,L:[
+ [".......",".......",".......",".......",".......",".......",".......","CCRRRRR","BCCRBBB"],
+ [".......",".......",".......",".......",".......",".......",".......","CBBRCBB","CRBRBBB"],
+ [".......",".......",".......",".......",".......",".......",".......","BCCBBBB","CBCCBBR"],
+ [".......",".......",".......",".......",".......",".......",".......","R......","BRRRBBB"],
+ [".......",".......",".......",".......",".......",".......",".......","BC.....","BBBRBBC"]]},
+{d:9,h:5,L:[
+ [".......",".......",".......",".......",".......",".......",".......","CBRRCBC","RBBRRRC"],
+ [".......",".......",".......",".......",".......",".......",".......","BBCRBRR","RRCRRRR"],
+ [".......",".......",".......",".......",".......",".......",".......","CBRBRRC","RRRRRCR"],
+ [".......",".......",".......",".......",".......",".......",".......","BCBB...","RRRBCBB"],
+ [".......",".......",".......",".......",".......",".......",".......","BRBCB..","RRRRRBR"]]},
+{d:9,h:5,L:[
+ [".......",".......",".......",".......",".......",".......",".......","BBBBRRR","BRRRRBR"],
+ [".......",".......",".......",".......",".......",".......",".......","BBRRRBR","BRBRCRB"],
+ [".......",".......",".......",".......",".......",".......",".......","BBRCRRR","BRBRRBR"],
+ [".......",".......",".......",".......",".......",".......",".......","RR.....","RRRRRBB"],
+ [".......",".......",".......",".......",".......",".......",".......","CC.....","BBBCCBB"]]}],[
 {d:10,h:8,L:[
  [".......",".......",".......",".......",".......",".......",".......",".......","BBBBBBB","BBBCCCC"],
  [".......",".......",".......",".......",".......",".......",".......",".......","BBBCBCB","BCCCCCC"],
@@ -2497,6 +2497,9 @@ function core(s,a){const p=s.p;
   if(a.d===0){if(c.n===0)return'none';setN(s,ci,c.n-1);return'push'}
   if(c.n>=2)return'none';const by=p.y-1;if(by<0||get(s,p.x,by,p.z)||railed(s))return'none';
   const oy=p.y;setN(s,ci,c.n+1);return stepBack(s,oy,by,'pull')}
+ if(a.t==='grab'&&(a.d===1||a.d===3)){if(p.f!==0)return'none';const ai=grabA(s);if(ai<0)return'none';const m=a.d===3?-1:1,O=s.arc[ai],ax=O.x+m,px=p.x+m;
+  if(ax<0||ax>=s.W||px<0||px>=s.W||get(s,ax,O.y,O.z)||get(s,px,p.y,p.z)||!get(s,px,p.y,p.z-1))return'none';
+  aOff(s,ai);O.x=ax;aOn(s,ai);p.x=px;s.ev.push(['drag',ai,m]);return'adrag'}
  if(a.t==='grab')return'none';
  const d=DIRS[a.d],turned=p.f!==a.d,rl=a.d===2&&railed(s);p.f=a.d;const tx=p.x+d[0],ty=p.y+d[1];
  if(tx<0||tx>=s.W||ty<0)return turned?'turn':'none';
@@ -2525,8 +2528,8 @@ function build(F,PW=7){const OX=15,W=PW+30;let Y=0,B=0;const meta=[];for(const f
  F.forEach((f,k)=>{if(f.pre)for(const[x,y,z,n]of f.pre){const m=meta[k],i=I(s,x+OX,m.Y+y,m.B+1+z);if(s.g[i]===4)setN(s,s.cid[i]-1,n);else if(s.g[i]===7){const ai=s.aid[i]-1;aOff(s,ai);s.arc[ai].n=n;aOn(s,ai)}}});
  s.TC=TC;s.p={x:OX+3,y:0,z:1,f:0,hang:-1};settle(s);s.ev=[];return{s,meta,goal:F.length}}
 function floorAt(s){const p=s.p;if(p.hang>=0)return-1;if(!inb(s,p.x,p.y,p.z-1))return-1;const i=I(s,p.x,p.y,p.z-1);return s.g[i]===3?s.fl[i]:-1}
-const A=[];for(let d=0;d<4;d++)A.push({t:'mv',d});A.push({t:'grab',d:0});A.push({t:'grab',d:2});
-function key(s){const p=s.p;let o=p.x+','+p.y+','+p.z+','+p.f+','+p.hang+'|';for(const c of s.cab)o+=c.z+'.'+c.n+(c.b?'b':'')+',';o+='|';for(const a of s.arc)o+=a.y+'.'+a.z+',';return o}
+const A=[];for(let d=0;d<4;d++)A.push({t:'mv',d});A.push({t:'grab',d:0});A.push({t:'grab',d:2});A.push({t:'grab',d:1});A.push({t:'grab',d:3});
+function key(s){const p=s.p;let o=p.x+','+p.y+','+p.z+','+p.f+','+p.hang+'|';for(const c of s.cab)o+=c.z+'.'+c.n+(c.b?'b':'')+',';o+='|';for(const a of s.arc)o+=a.x+'.'+a.y+'.'+a.z+',';return o}
 function crop(S,meta,k){const m=meta[k];if(!m)return clone(S);const nx=meta[k+1],x0=S.OX-1,x1=S.OX+8,y0=Math.max(0,m.Y-2),y1=Math.min(S.YD,(nx?nx.Y:m.Y+m.d)+3),z0=Math.max(0,m.B-3),z1=Math.min(S.ZD,m.B+m.h+5);
  const W=x1-x0,YD=y1-y0,ZD=z1-z0,N=W*YD*ZD,s={W,YD,ZD,OX:S.OX-x0,TC:null,g:new Uint8Array(N),dr:new Int16Array(N),cid:new Int16Array(N),aid:new Int16Array(N),fl:new Int8Array(N).fill(-1),cab:[],arc:[],p:{...S.p,x:S.p.x-x0,y:S.p.y-y0,z:S.p.z-z0},dead:0,ev:[]};
  const cin=c=>c.x>=x0&&c.x<x1&&c.y>=y0&&c.y<y1&&c.z>=z0&&c.z<z1;
@@ -2665,6 +2668,7 @@ function ncRoundIntro(n){return n===0?(async()=>{
  await say('Maybe','...Incentive?');
  await say(RM,'It rises. |Slowly, at first.');
  await say(RM,'Try not to fall. |The bottom is... |...budget cuts.');
+ await say(RM,'Archives slide sideways too. |Hold Z and walk. |Nobody said you had to climb where you started.');
  await say(RM,'From here on, nobody tells you when you\'re stuck.');
  await say(RM,'Begin.');obj('Climb. · R reset floor')})():(async()=>{
  await say(RM,'Round three. |The Final Rung.');
@@ -2721,11 +2725,11 @@ function ncAct(a){const s=NCL.s,before=NCE.clone(s),oldPose=ncPlayerXY(s.p),r=NC
  if(r==='none'){if(NCL.bumpT<=0){tone(120,.05,'square',.03);NCL.bumpT=260}return}
  if(r==='turn'){NCL.pose=ncPlayerXY(s.p);NCL.tw={t:0,dur:80,a:oldPose,b:NCL.pose,arc:0};return}
  if(s.p.hang<0&&NCL.hist){NCL.hist.push({x:s.p.x,y:s.p.y,z:s.p.z});if(NCL.hist.length>60)NCL.hist.shift()}NCL.fuseT=0;
- const np=ncPlayerXY(s.p),dur={walk:150,climb:230,down:190,hang:230,pullhang:260,shimmy:170,drop:200,push:200,pull:230,apush:220,apull:240,apullhang:270,aout:240}[r]||180;
+ const np=ncPlayerXY(s.p),dur={walk:150,climb:230,down:190,hang:230,pullhang:260,adrag:260,shimmy:170,drop:200,push:200,pull:230,apush:220,apull:240,apullhang:270,aout:240}[r]||180;
  const fallDur=oldPose.y<np.y?(np.y-oldPose.y)/NFH*70:0;
  NCL.tw={t:0,dur:dur+fallDur,a:oldPose,b:np,arc:r==='climb'?7:0};NCL.slot={y:Math.min(before.p.y,s.p.y),z:Math.max(before.p.z,s.p.z)};
- NCL.ftw=new Map();const fdl=/^(aout|apull|pull|push|apush)/.test(r)?230:Math.round(dur*.7);before.cab.forEach((c,i)=>{const n=s.cab[i];if(n&&n.z<c.z)NCL.ftw.set('c'+i,{dz:c.z-n.z,t:0,delay:fdl,dur:110+70*(c.z-n.z)})});before.arc.forEach((a,i)=>{const n=s.arc[i];if(n&&n.y<a.y&&NCL.aext)NCL.aext[i]=-2*(a.y-n.y);if(n&&n.z<a.z)NCL.ftw.set('a'+i,{dz:a.z-n.z,t:0,delay:fdl,dur:110+70*(a.z-n.z)})});
- if(r==='climb')tone(330,.06,'square',.03);else if(/^a(push|pull|out)/.test(r)){noise(.2,.06);tone(70,.15,'square',.05)}else if(r==='push'||r==='pull'||r==='pullhang'){noise(.12,.05);tone(r==='push'?150:90,.1,'square',.04)}else if(r==='walk'||r==='down')tone(200,.03,'square',.02);else if(r==='hang'||r==='shimmy')tone(260,.04,'triangle',.03);
+ NCL.ftw=new Map();const fdl=/^(aout|apull|pull|push|apush)/.test(r)?230:Math.round(dur*.7);before.cab.forEach((c,i)=>{const n=s.cab[i];if(n&&n.z<c.z)NCL.ftw.set('c'+i,{dz:c.z-n.z,t:0,delay:fdl,dur:110+70*(c.z-n.z)})});before.arc.forEach((a,i)=>{const n=s.arc[i];if(n&&n.x!==a.x){NCL.axt=NCL.axt||{};NCL.axt[i]=a.x-n.x}if(n&&n.y<a.y&&NCL.aext)NCL.aext[i]=-2*(a.y-n.y);if(n&&n.z<a.z)NCL.ftw.set('a'+i,{dz:a.z-n.z,t:0,delay:fdl,dur:110+70*(a.z-n.z)})});
+ if(r==='climb')tone(330,.06,'square',.03);else if(/^a(push|pull|out|drag)/.test(r)){noise(.2,.06);tone(70,.15,'square',.05)}else if(r==='push'||r==='pull'||r==='pullhang'){noise(.12,.05);tone(r==='push'?150:90,.1,'square',.04)}else if(r==='walk'||r==='down')tone(200,.03,'square',.02);else if(r==='hang'||r==='shimmy')tone(260,.04,'triangle',.03);
  ncEvents(dur);
  if(s.dead){ncDeath(s.dead);return}
  const f=NCE.floorAt(s);if(f>NCL.floor){NCL.floor=f;if(NCL.shred.on&&NCL.meta[f]){NCL.shred.z=NCL.meta[f].B-2.5;NCL.shred.rate=ncRate(NCL.round,f)+(NCL.shBonus||0)}NCL.cp=NCE.clone(s);NCL.undo=[];NCL.chk=null;if(f>=NCL.goal){ncFinish();return}if(NCL.round===0)setTimeout(()=>ncLesson(f),dur+150);setTimeout(()=>ncFireEvent(f),dur+150);return}
@@ -2741,7 +2745,7 @@ async function ncDeath(kind){NCL.lock=true;busy=true;const e=EP;await wait(kind=
  await say(RM,kind===3?['The shredder thanks you for your contribution.','That is what we call downsizing.','Again. |From the top of this floor.'][Math.random()*3|0]:['That is one way to leave the company.','Falling is not climbing. |Try again.','The bottom is not a promotion.'][Math.random()*3|0]);if(kind===3)climbMusic(NCL.round===2||NCL.dead.ellie?'dark':'light');
  if(NCL.round>0&&NCL.resets<=0){await ncRestartClimb();return}if(NCL.round>0)NCL.resets--;
  await fade(1,300);ncRestore(NCL.cp);await fade(0,300);busy=false;NCL.lock=false}
-function ncRestore(st0){NCL.s=NCE.clone(st0);NCL.ftw=null;NCL.aext=NCL.s.arc.map(a=>a.n);if(NCL.hist)NCL.hist=[{x:NCL.s.p.x,y:NCL.s.p.y,z:NCL.s.p.z}];if(NCL.shred.on&&NCL.meta[NCL.floor])NCL.shred.z=NCL.meta[NCL.floor].B-2.5;NCL.tw=null;NCL.pose=ncPlayerXY(NCL.s.p);NCL.fx=[];NCL.falls=[];NCL.undo=[];NCL.chk=null;NCL.ext=NCL.s.cab.map(c=>c.n);NCL.wob=NCL.s.cab.map(()=>0);NCL.fuseT=0}
+function ncRestore(st0){NCL.s=NCE.clone(st0);NCL.axt={};NCL.ftw=null;NCL.aext=NCL.s.arc.map(a=>a.n);if(NCL.hist)NCL.hist=[{x:NCL.s.p.x,y:NCL.s.p.y,z:NCL.s.p.z}];if(NCL.shred.on&&NCL.meta[NCL.floor])NCL.shred.z=NCL.meta[NCL.floor].B-2.5;NCL.tw=null;NCL.pose=ncPlayerXY(NCL.s.p);NCL.fx=[];NCL.falls=[];NCL.undo=[];NCL.chk=null;NCL.ext=NCL.s.cab.map(c=>c.n);NCL.wob=NCL.s.cab.map(()=>0);NCL.fuseT=0}
 function ncReset(){if(!NCL.on||NCL.lock||busy||D.on)return;if(NCL.round>0){if(NCL.resets<=0){ncRestartClimb();return}NCL.resets--}ncRestore(NCL.cp);noise(.3,.05);tone(220,.15,'triangle',.05)}
 async function ncRestartClimb(){NCL.lock=true;busy=true;NCL.ep++;climbMusic(null);
  await say(RM,'*megaphone* Five strikes. |From the top.');await fade(1,500);
@@ -2754,7 +2758,7 @@ async function ncFinish(){NCL.lock=true;busy=true;obj('');await wait(400);sfx.ch
 function ncTick(dt){NCL.bumpT-=dt;ncInternTick(dt);ncMaybeTick(dt);if(NCL.red>0)NCL.red=Math.max(0,NCL.red-dt/900);for(const t of NCL.stains)t.a=Math.max(.35,t.a-dt/20000);
  if(NCL.shred.on&&!NCL.lock&&!NCL.paused&&!busy&&!D.on&&!C.on){NCL.shred.z+=NCL.shred.rate*dt/1000;const p=NCL.s.p,sv=NCL.shred.vz??NCL.shred.z;if(!NCL.s.dead&&sv>=p.z+(p.hang>=0?0:.1)){NCL.s.dead=3;NCL.tw=null;ncDeath(3);return}}
 if(NCL.tw){NCL.tw.t+=dt;if(NCL.tw.t>=NCL.tw.dur){NCL.pose=NCL.tw.b;NCL.tw=null;NCL.slot=null}}
- const s=NCL.s;s.cab.forEach((c,i)=>{const d=c.n-NCL.ext[i];if(Math.abs(d)<.02)NCL.ext[i]=c.n;else NCL.ext[i]+=Math.sign(d)*Math.min(Math.abs(d),dt/170);if(NCL.wob[i]>0)NCL.wob[i]-=dt});if(NCL.aext)s.arc.forEach((a,i)=>{const v=NCL.aext[i]??a.n,d=a.n-v;NCL.aext[i]=Math.abs(d)<.02?a.n:v+Math.sign(d)*Math.min(Math.abs(d),dt/150)});if(NCL.ftw)for(const[k,t]of NCL.ftw){t.t+=dt;if(t.t>=t.delay+t.dur)NCL.ftw.delete(k)}
+ const s=NCL.s;s.cab.forEach((c,i)=>{const d=c.n-NCL.ext[i];if(Math.abs(d)<.02)NCL.ext[i]=c.n;else NCL.ext[i]+=Math.sign(d)*Math.min(Math.abs(d),dt/170);if(NCL.wob[i]>0)NCL.wob[i]-=dt});if(NCL.axt)for(const i in NCL.axt){const v=NCL.axt[i];NCL.axt[i]=Math.abs(v)<.05?0:v-Math.sign(v)*Math.min(Math.abs(v),dt/170)}if(NCL.aext)s.arc.forEach((a,i)=>{const v=NCL.aext[i]??a.n,d=a.n-v;NCL.aext[i]=Math.abs(d)<.02?a.n:v+Math.sign(d)*Math.min(Math.abs(d),dt/150)});if(NCL.ftw)for(const[k,t]of NCL.ftw){t.t+=dt;if(t.t>=t.delay+t.dur)NCL.ftw.delete(k)}
  if(NCL.shake>0)NCL.shake-=dt;
  for(let i=NCL.falls.length-1;i>=0;i--){const f=NCL.falls[i];f.t+=dt;f.vy+=.02*dt;f.y+=f.vy*dt/16;if(f.t>2500)NCL.falls.splice(i,1)}
  for(let i=NCL.fx.length-1;i>=0;i--){const p=NCL.fx[i],k=dt/16;p.t+=dt;p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.12*k;if(p.t>(p.life||1400)){if(p.sp&&NCL.splats)ncSplat(p.x,p.y,p.c);NCL.fx.splice(i,1)}}
@@ -2763,7 +2767,7 @@ if(NCL.tw){NCL.tw.t+=dt;if(NCL.tw.t>=NCL.tw.dur){NCL.pose=NCL.tw.b;NCL.tw=null;N
  if(NCL.lock||busy||D.on||C.on||NCL.tw||(NCL.ftw&&NCL.ftw.size))return;
  if(NCL.chk){const t0=performance.now();while(performance.now()-t0<6){const r=NCL.chk.gen.next();if(r.done){const v=r.value;NCL.chk=null;if(v===false){ncCheckmate();return}break}}}
  const d=K.up?0:K.right?1:K.down?2:K.left?3:-1;if(d<0)return;
- ncAct({t:(K.grab&&s.p.hang<0&&(d===0||d===2))?'grab':'mv',d})}
+ ncAct({t:(K.grab&&s.p.hang<0&&((d===0||d===2)||(s.p.f===0&&NCE.grabA(s)>=0)))?'grab':'mv',d})}
 function ncTwPos(){const w=NCL.tw,k=Math.min(1,w.t/w.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;return{x:w.a.x+(w.b.x-w.a.x)*e,y:w.a.y+(w.b.y-w.a.y)*e-(w.arc?Math.sin(Math.PI*k)*w.arc:0),hang:k<.5?w.a.hang:w.b.hang,f:k<.5?w.a.f:w.b.f,side:k<.5?w.a.side:w.b.side}}
 const NC_HANG=[];
 function ncHangSpr(fr,kk='you'){const ck=kk+fr;if(NC_HANG[ck])return NC_HANG[ck];const L=LOOK[kk],c=mk(18,30),x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)};
@@ -2819,7 +2823,7 @@ function ncRender(){const s=NCL.s,sp=ncSprites();g.setTransform(1,0,0,1,0,0);g.c
  const drawSeg=(y,z)=>{const L0=SEG.get(y*1000+z);if(!L0)return;for(const[ci,k,K]of L0){const c=s.cab[ci],[bx0,by1]=ncBlockXY(c.x,c.y,c.z),by0=by1-ncFallOff('c'+ci),wb=(NCL.wob[ci]>0?((Math.random()*3-1.5)|0):0)+ncFallJit('c'+ci);g.globalAlpha=1;ncDrawerSeg(bx0+wb,by0,k,NCL.ext[ci],c.n,ci===grab,k===K)}};
  for(let y=s.YD-1;y>=0;y--){for(let z=0;z<s.ZD;z++){
    for(let x=0;x<s.W;x++){const i=(z*s.YD+y)*s.W+x,v=s.g[i];if(!v)continue;if(v===5)continue;let ai=-1,A=null;if(v===7||v===8){ai=s.aid[i]-1;A=s.arc[ai];if(v===7&&A.n===1)continue}
-    let[bx,by]=A?ncBlockXY(A.x,A.y-Math.min(2,NCL.aext&&NCL.aext[ai]!=null?NCL.aext[ai]:A.n)/2,A.z):ncBlockXY(x,y,z);{const fk=A?'a'+ai:v===4?'c'+(s.cid[i]-1):null;if(fk){by=Math.round(by-ncFallOff(fk));bx+=ncFallJit(fk)}}
+    let[bx,by]=A?ncBlockXY(A.x,A.y-Math.min(2,NCL.aext&&NCL.aext[ai]!=null?NCL.aext[ai]:A.n)/2,A.z):ncBlockXY(x,y,z);{const fk=A?'a'+ai:v===4?'c'+(s.cid[i]-1):null;if(fk){by=Math.round(by-ncFallOff(fk));bx+=ncFallJit(fk)}if(A&&NCL.axt&&NCL.axt[ai])bx=Math.round(bx+NCL.axt[ai]*NBW)}
     if(bx-cx>W+4||bx-cx<-NBW-4||by-cy>H+NFH+40||by-cy<-NFH-NTH-8)continue;
     const front=drawn&&y<PS.y&&z>=PS.z&&(bx<prx+prw&&bx+NBW>prx&&by-NTH<pry+prh&&by+NFH>pry);if(front)g.globalAlpha=.38;
     const above=NCE.get(s,x,y,z+1);let ci=-1,c=null;if(v===4){ci=s.cid[i]-1;c=s.cab[ci]}
