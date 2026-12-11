@@ -2545,7 +2545,8 @@ function ncPlayerXY(p){if(p.hang<0)return{x:p.x*NBW+NBW/2,y:-p.z*NFH-p.y*NTH-NTH
  const d=NCE.DIRS[p.hang],hx=p.x-d[0],hy=p.y-d[1];return{x:hx*NBW+NBW/2+d[0]*NBW/2,y:-(p.z+1)*NFH-hy*NTH-NTH/2-d[1]*NTH/2,hang:true,f:p.f,side:p.hang}}
 const NC_INT=[['maybe','L',0,0],['priya','L',1,1],['jin','L',-1,2],['marco','R',0,3],['chad','R',1,4],['ellie','R',-1,5]];
 const NC_RNAME=['PROBATION','PERFORMANCE REVIEW','THE FINAL RUNG'];
-const NC_RATE=[0,.085,.07];
+const NC_RATE=[0,.045,.035];
+const NC_LAST={ellie:'My lanyard—',jin:'No no no— AAAH—',chad:'MOVE! MOVE! MO—',priya:null,marco:'Hey, after this, do you want to—'};
 function ncLaneNodes(ti){const s=NCL.s,x=s.TC[ti],out=[],starts=[];
  NCL.meta.forEach((m,k)=>{starts.push(out.length);for(let y=0;y<m.d;y++){const tz=Math.round(y*m.h/Math.max(1,m.d-1));out.push({x,y:m.Y+y,z:m.B+tz+1,k})}});
  const last=NCL.meta[NCL.meta.length-1],gy=last.Y+last.d,gz=last.B+last.h+2;starts.push(out.length);for(let y=0;y<3;y++)out.push({x,y:gy+y,z:gz,k:NCL.meta.length});
@@ -2594,12 +2595,15 @@ async function ncClimbTo(e,dn,fast){while(e.ni<dn){const d=ncEntStep(e);if(!d)br
 async function ncBreakUnder(e,u){const s=NCL.s,c=s.cab[u.ci],[bx,by]=ncBlockXY(c.x,c.y,c.z);NCL.falls.push({x:bx,y:by,L:c.n,vy:0,t:0});NCE.setN(s,u.ci,0);c.b=1;NCL.ext[u.ci]=0;noise(.35,.12);tone(110,.25,'sawtooth',.06)}
 function ncFallE(e,dr,silent){return new Promise(res=>{const q=e.stand||ncEntXY(e);if(dr){NCL.idr=NCL.idr.filter(d=>d!==dr);const[bx,by]=ncBlockXY(dr.x,dr.y,dr.z);NCL.falls.push({x:bx,y:by,L:2,vy:0,t:0});noise(.3,.1)}
  e.stand=null;const fl={x:q.x,y:q.y,vx:e.lane==='L'?.9:-.9,vy:-1.6,row:e.pos.y,t:0};fl.res=(ys)=>res({x:fl.x,ys});e.fall=fl;if(!silent)ncScream()})}
-async function ncInternDeath(k,o={}){const e=nent(k);if(!e||!e.alive)return;e.lock=true;NCL.paused=true;NCL.lock=true;
+async function ncInternDeath(k,o={}){const e=nent(k);if(!e||!e.alive)return;
+ if(NCL.replay){const ln=NC_LAST[k];if(ln)ncBark(k,ln,1500);else e.bub='.';await wait(ln?1100:700);if(!o.silent)ncScream();e.bub=null;e.bark=null;e.alive=false;NCL.dead[k]=1;
+  ncShredSound();NCL.shake=900;NCL.red=1;NCL.shred.rate+=.006;for(const x of NCL.ents){if(!x.alive)continue;const t=NC_PANIC[x.k];if(t)setTimeout(()=>ncBark(x.k,t,2600),150+Math.random()*400)}
+  setTimeout(ncBloodRain,150);if(o.after)o.after();return}e.lock=true;NCL.paused=true;NCL.lock=true;
  const u=ncUnsteady(e,o.steps||2,o.out||2);NCL.focus=e;await wait(250);if(o.approach)o.approach(e);
  await ncClimbTo(e,u.dn,true);
  NCL.wob[u.ci]=800;e.bub='!';tone(140,.18,'sawtooth',.03);tone(120,.25,'sawtooth',.025,.12);if(o.before)await o.before(e);else await wait(280);
  e.bub=null;await ncBreakUnder(e,u);climbMusic(null);
- const r=await ncFallE(e,null,o.silent);e.alive=false;NCL.dead[k]=1;ncChaos(e,r.x,r.ys);NCL.shred.rate+=.012;await wait(950);
+ const r=await ncFallE(e,null,o.silent);e.alive=false;NCL.dead[k]=1;ncChaos(e,r.x,r.ys);NCL.shred.rate+=.006;await wait(950);
  for(const x of NCL.ents)x.bub=null;NCL.focus=null;NCL.paused=false;NCL.lock=false;climbMusic('dark');setTimeout(ncBloodRain,250);if(o.after)o.after()}
 function ncSplat(x,y,c){if(NCL.splats.length>700)NCL.splats.shift();const r=Math.random();NCL.splats.push({x:Math.round(x),y:Math.round(y),w:r<.45?2:r<.8?4:7,h:r<.5?2:r<.85?3:5,c,d:Math.random()<.35?2+(Math.random()*6|0):0})}
 function ncGeyser(x,y){const tx=(NCL.s.OX+3.5)*NBW,dir=Math.sign(tx-x)||1;
@@ -2611,7 +2615,7 @@ async function ncEllie(){const first=!NCL.seen.ellie;NCL.seen.ellie=1;
  await ncInternDeath('ellie',{before:async e=>{if(!first){await wait(300);return}await say('','Something cracks.');await say('','Ellie looks at you.');e.bub=null;await say('','She drops her lanyard.')},
   after:()=>{ncBark('maybe','*screaming*',2600);ncBark('marco','ELLIE! Oh my god— oh my god—',3000);if(!first)return;
    setTimeout(()=>ncBark('chad','What the fuck? WHAT THE FUCK?',2600),600);setTimeout(()=>ncBark('jin','Is she— is she—',2400),1300);setTimeout(()=>ncBark('marco','STOP THE MACHINE! Somebody stop the machine!',3000),3200);
-   setTimeout(()=>{ncShredSound();NCL.shake=600;NCL.shred.rate+=.015;banner('The shredder speeds up.')},5200)}});
+   setTimeout(()=>{ncShredSound();NCL.shake=600;NCL.shred.rate+=.008;banner('The shredder speeds up.')},5200)}});
  setTimeout(()=>ncBark('chad','Get out of my way!',2200),3500);setTimeout(()=>ncBark('marco',"Don't look down, don't look down—",2600),8000);setTimeout(()=>ncBark('maybe','*crying*',2200),13000)}
 async function ncMaybeStuck(){const e=nent('maybe');if(!e||!e.alive)return;e.lock=true;NCL.paused=true;NCL.lock=true;
  const u=ncUnsteady(e,2,2);NCL.focus=e;await wait(500);await ncClimbTo(e,u.dn);NCL.wob[u.ci]=1200;e.bub='!';tone(140,.18,'sawtooth',.03);await wait(450);e.bub=null;await ncBreakUnder(e,u);ncScream();
@@ -2635,8 +2639,8 @@ const NC_EVENTS=[
   3:()=>ncInternDeath('chad',{steps:3,approach:e=>ncBark('chad','MOVE! MOVE! MOVE!',2400),before:async e=>{ncBark('chad','WHOA—',800);await wait(200)},after:()=>{setTimeout(()=>ncBark('marco','CHAD!',1800),200);setTimeout(()=>banner('RICO: Chad! ...Who was Chad? Keep climbing!'),1400)}})},
  {0:()=>ncInternDeath('priya',{silent:true,approach:e=>{e.bub='.'},before:async e=>{await wait(450)},after:()=>setTimeout(()=>ncBark('maybe','...Priya?',2200),600)})}];
 const NC_HEV=[{},{},{2:[.6,()=>ncInternDeath('marco',{approach:e=>ncBark('marco','Hey, after this, do you want to—',2600),after:()=>setTimeout(()=>ncBark('maybe','*whimpering*',2200),900)})]}];
-async function ncFireEvent(k){const ev=NC_EVENTS[NCL.round][k];if(!ev||NCL.fired[k]){NCL.evDone[k]=1;return}NCL.fired[k]=1;await wait(1200);while(NCL.lock||busy||D.on)await wait(100);await ev();NCL.evDone[k]=1}
-async function ncFireH(k,dur){const hv=NC_HEV[NCL.round][k];if(!hv||NCL.fired['h'+k])return;NCL.fired['h'+k]=1;await wait(dur+150);while(NCL.lock||busy||D.on)await wait(100);await hv[1]()}
+async function ncFireEvent(k){const ev=NC_EVENTS[NCL.round][k],ep=NCL.ep;if(!ev||NCL.fired[k]){NCL.evDone[k]=1;return}NCL.fired[k]=1;await wait(1200);while(NCL.lock||busy||D.on)await wait(100);if(ep!==NCL.ep)return;await ev();if(ep===NCL.ep)NCL.evDone[k]=1}
+async function ncFireH(k,dur){const hv=NC_HEV[NCL.round][k],ep=NCL.ep;if(!hv||NCL.fired['h'+k])return;NCL.fired['h'+k]=1;await wait(dur+150);while(NCL.lock||busy||D.on)await wait(100);if(ep!==NCL.ep)return;await hv[1]()}
 function ncRoundIntro(n){return n===0?(async()=>{
  await say('','A deep mechanical hum. |Light floods in from below.');
  await say('','You are standing at the bottom of an enormous tower of office furniture. |It stretches up into the dark.');
@@ -2671,7 +2675,7 @@ async function ncTour(){NCL.touring=true;NCL.skipT=false;const order=['jin','pri
 async function ncRound(n){EP++;D.on=false;C.on=false;hideDlg();chEl.style.display='none';busy=true;mode='climb';$('title').style.display='none';$('card').style.display='none';obj('');
  for(const t of['victory','office','cafe','boss'])trkStop(t);MU.cafeOn=false;LD.on=false;
  await fade(1,500);
- const B=NCE.build(NC_ROUNDS[n]);Object.assign(NCL,{on:true,round:n,s:B.s,meta:B.meta,goal:B.goal,floor:0,cp:NCE.clone(B.s),undo:[],coffee:5,tw:null,fx:[],falls:[],chk:null,lock:true,lesson:{},fired:{},evDone:{},splats:[],doomed:n===2?'marco':null,shake:0,red:0,stains:[],idr:[],focus:null,maybe:null,paused:false,
+ const B=NCE.build(NC_ROUNDS[n]);Object.assign(NCL,{on:true,round:n,s:B.s,meta:B.meta,goal:B.goal,floor:0,cp:NCE.clone(B.s),undo:[],resets:5,replay:false,ep:(NCL.ep||0)+1,dead0:{...NCL.dead},tw:null,fx:[],falls:[],chk:null,lock:true,lesson:{},fired:{},evDone:{},splats:[],doomed:n===2?'marco':null,shake:0,red:0,stains:[],idr:[],focus:null,maybe:null,paused:false,
   ext:B.s.cab.map(c=>c.n),aext:B.s.arc.map(a=>a.n),ftw:null,wob:B.s.cab.map(()=>0),fuseT:0,shred:{on:n>0,z:-2.5,rate:NC_RATE[n]}});
  NCL.cam.init=false;NCL.pose=ncPlayerXY(B.s.p);S={id:'nc',ents:[],papers:[],props:[],solid:[[0]],fx:[]};ncSetupInterns();
  trk('chase').off=0;climbMusic(n===2||NCL.dead.ellie?'dark':'light');await fade(0,900);
@@ -2733,12 +2737,20 @@ async function ncCheckmate(){NCL.lock=true;busy=true;const k=NCL.floor;await wai
 async function ncDeath(kind){NCL.lock=true;busy=true;const e=EP;await wait(kind===3?150:700);if(e!==EP)return;
  NCL.shake=500;noise(.5,.14);tone(50,.4,'sawtooth',.08);if(kind===3){const q=ncPlayerXY(NCL.s.p);ncBlood(q.x,q.y,120);NCL.red=1;ncShredSound();climbMusic(null)}await wait(900);
  await say(RM,kind===3?['The shredder thanks you for your contribution.','That is what we call downsizing.','Again. |From the top of this floor.'][Math.random()*3|0]:['That is one way to leave the company.','Falling is not climbing. |Try again.','The bottom is not a promotion.'][Math.random()*3|0]);if(kind===3)climbMusic(NCL.round===2||NCL.dead.ellie?'dark':'light');
+ if(NCL.round>0&&NCL.resets<=0){await ncRestartClimb();return}if(NCL.round>0)NCL.resets--;
  await fade(1,300);ncRestore(NCL.cp);await fade(0,300);busy=false;NCL.lock=false}
 function ncRestore(st0){NCL.s=NCE.clone(st0);NCL.ftw=null;NCL.aext=NCL.s.arc.map(a=>a.n);if(NCL.hist)NCL.hist=[{x:NCL.s.p.x,y:NCL.s.p.y,z:NCL.s.p.z}];if(NCL.shred.on&&NCL.meta[NCL.floor])NCL.shred.z=NCL.meta[NCL.floor].B-2.5;NCL.tw=null;NCL.pose=ncPlayerXY(NCL.s.p);NCL.fx=[];NCL.falls=[];NCL.undo=[];NCL.chk=null;NCL.ext=NCL.s.cab.map(c=>c.n);NCL.wob=NCL.s.cab.map(()=>0);NCL.fuseT=0}
-function ncReset(){if(!NCL.on||NCL.lock||busy||D.on)return;ncRestore(NCL.cp);noise(.3,.05);tone(220,.15,'triangle',.05)}
+function ncReset(){if(!NCL.on||NCL.lock||busy||D.on)return;if(NCL.round>0){if(NCL.resets<=0){ncRestartClimb();return}NCL.resets--}ncRestore(NCL.cp);noise(.3,.05);tone(220,.15,'triangle',.05)}
+async function ncRestartClimb(){NCL.lock=true;busy=true;NCL.ep++;climbMusic(null);
+ await say(RM,'*megaphone* Five strikes. |From the top.');await fade(1,500);
+ const n=NCL.round,B=NCE.build(NC_ROUNDS[n]);NCL.dead={...NCL.dead0};
+ Object.assign(NCL,{s:B.s,meta:B.meta,goal:B.goal,floor:0,cp:NCE.clone(B.s),undo:[],resets:5,replay:true,tw:null,fx:[],falls:[],chk:null,fired:{},evDone:{},splats:[],stains:[],idr:[],focus:null,maybe:null,paused:false,
+  ext:B.s.cab.map(c=>c.n),aext:B.s.arc.map(a=>a.n),ftw:null,wob:B.s.cab.map(()=>0),fuseT:0,shake:0,red:0,shRow:null,shred:{on:true,z:-2.5,rate:NC_RATE[n]}});
+ NCL.cam.init=false;NCL.pose=ncPlayerXY(B.s.p);ncSetupInterns();climbMusic(n===2||NCL.dead.ellie?'dark':'light');
+ await fade(0,500);busy=false;NCL.lock=false;ncFireEvent(0)}
 async function ncFinish(){NCL.lock=true;busy=true;obj('');await wait(400);sfx.chime();climbMusic(null);const r=NCL.doneRes;NCL.doneRes=null;if(r)r()}
 function ncTick(dt){NCL.bumpT-=dt;ncInternTick(dt);ncMaybeTick(dt);if(NCL.red>0)NCL.red=Math.max(0,NCL.red-dt/900);for(const t of NCL.stains)t.a=Math.max(.35,t.a-dt/20000);
- if(NCL.shred.on&&!NCL.lock&&!NCL.paused&&!busy&&!D.on&&!C.on){NCL.shred.z+=NCL.shred.rate*dt/1000;const p=NCL.s.p;if(!NCL.s.dead&&NCL.shred.z>=p.z-(p.hang>=0?-.2:.15)){NCL.s.dead=3;NCL.tw=null;ncDeath(3);return}}
+ if(NCL.shred.on&&!NCL.lock&&!NCL.paused&&!busy&&!D.on&&!C.on){NCL.shred.z+=NCL.shred.rate*dt/1000;const p=NCL.s.p,sv=NCL.shred.vz??NCL.shred.z;if(!NCL.s.dead&&sv>=p.z+(p.hang>=0?0:.1)){NCL.s.dead=3;NCL.tw=null;ncDeath(3);return}}
 if(NCL.tw){NCL.tw.t+=dt;if(NCL.tw.t>=NCL.tw.dur){NCL.pose=NCL.tw.b;NCL.tw=null;NCL.slot=null}}
  const s=NCL.s;s.cab.forEach((c,i)=>{const d=c.n-NCL.ext[i];if(Math.abs(d)<.02)NCL.ext[i]=c.n;else NCL.ext[i]+=Math.sign(d)*Math.min(Math.abs(d),dt/170);if(NCL.wob[i]>0)NCL.wob[i]-=dt});if(NCL.aext)s.arc.forEach((a,i)=>{const v=NCL.aext[i]??a.n,d=a.n-v;NCL.aext[i]=Math.abs(d)<.02?a.n:v+Math.sign(d)*Math.min(Math.abs(d),dt/150)});if(NCL.ftw)for(const[k,t]of NCL.ftw){t.t+=dt;if(t.t>=t.delay+t.dur)NCL.ftw.delete(k)}
  if(NCL.shake>0)NCL.shake-=dt;
@@ -2842,6 +2854,7 @@ function ncRender(){const s=NCL.s,sp=ncSprites();g.setTransform(1,0,0,1,0,0);g.c
  if(NCL.red>0){g.fillStyle=`rgba(200,20,40,${NCL.red*.35})`;g.fillRect(0,0,W,H)}
  if(NCL.shred.on){const d=Math.max(0,Math.round(NCL.s.p.z-NCL.shred.z));const ys=-(NCL.shred.vz??NCL.shred.z)*NFH-P0.y*NTH-cy;if(ys>H+2){g.fillStyle='rgba(13,10,20,.8)';g.fillRect(W/2-34,H-30,68,11);g.fillStyle=d<3?'#ff6b6b':'#c8c8d0';g.font='9px DotGothic16, monospace';g.fillText('▼ SHREDDER '+d,W/2-30,H-29)}}
  const fl=Math.min(NCL.goal,NCL.floor+1),rn=NC_RNAME[NCL.round],tw=rn.length*4;rc(g,OL,4,H-17,tw+38,13);rc(g,'#2a2233',5,H-16,tw+36,11);ptxt(g,rn,8,H-13,'#fff4c9');ptxt(g,'FL '+fl,tw+16,H-13,'#ffd36b');
+ if(NCL.round>0){const rx=W-62;rc(g,OL,rx,H-17,58,13);rc(g,'#2a2233',rx+1,H-16,56,11);ptxt(g,'R',rx+4,H-13,'#fff4c9');for(let i=0;i<5;i++)rc(g,i<NCL.resets?'#ffd36b':'#4a4055',rx+13+i*8,H-14,6,7)}
 }
 
 async function climbFrom(n){EP++;D.on=false;hideDlg();C.on=false;chEl.style.display='none';drumOff();busy=true;$('title').style.display='none';$('card').style.display='none';if(!st.name)st.name='Kim';
