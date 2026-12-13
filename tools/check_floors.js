@@ -16,12 +16,14 @@ function beam(S,meta,k,B=8,lim=30000,K=4){const c0=N.crop(S,meta,k),z0=c0.p.z,h=
   if(!nb.length)return 0;nb.sort((a,b)=>a.g-b.g);if(last)return nb[0].g;bm=[];const st=Math.max(1,Math.floor(nb.length/B));for(let i=0;i<nb.length&&bm.length<B;i+=st)bm.push(nb[i])}}
 function narrowOk(S,meta,k,a,lim){const c0=N.crop(S,meta,k),OX=c0.OX,tz=c0.p.z+meta[k].h+2,seen=new Set([N.key(c0)]),hp=new Heap();hp.push(0,[c0,0]);let n=0;
  while(hp.n){const[s,g]=hp.pop();if(++n>lim)return false;for(let i=0;i<8;i++){if(i>=5){const x=s.p.x-OX;if(x<a||x>a+2)continue;if(i>=6){const nx=x+(i===6?1:-1);if(nx<a||nx>a+2)continue}}const t=N.clone(s);const r=N.act(t,A[i]);if(r==='none'||t.dead)continue;if(N.floorAt(t)>k)return true;const kk=N.key(t);if(seen.has(kk))continue;seen.add(kk);hp.push(g+1+(tz-t.p.z)*3,[t,g+1])}}return false}
+function astar(S,meta,k,lim){const c0=N.crop(S,meta,k),tz=c0.p.z+meta[k].h+2,seen=new Set([N.key(c0)]),hp=new Heap();hp.push(0,[c0,0]);let n=0;
+ while(hp.n){const[s,g]=hp.pop();if(++n>lim)return 0;for(const a of A){const t=N.clone(s);const r=N.act(t,a);if(r==='none'||t.dead)continue;if(N.floorAt(t)>k)return g+1;const kk=N.key(t);if(seen.has(kk))continue;seen.add(kk);hp.push(g+1+(tz-t.p.z)*3,[t,g+1])}}return 0}
 function walkTo(c,X,Y){const seen=new Set();let q=[c];while(q.length){const nq=[];for(const s of q){if(s.p.x===X&&s.p.y===Y)return true;for(let d=0;d<4;d++){const t=N.clone(s);const r=N.act(t,A[d]);if(r!=='walk'&&r!=='turn')continue;const kk=t.p.x+','+t.p.y;if(seen.has(kk))continue;seen.add(kk);nq.push(t)}}q=nq}return false}
 let bad=0;
 const ONLY=process.argv[2]!==undefined?+process.argv[2]:-1;
 NC_ROUNDS.forEach((F,r)=>{if(ONLY>=0&&r!==ONLY)return;const {s,meta}=N.build(F);
  meta.forEach((m,k)=>{const f=F[k];const open=f.L.every(l=>l.slice(0,4).every(row=>row==='.......'));
-  if(open){const c=N.clone(s);c.p={x:s.OX+3,y:m.Y,z:m.B+1,f:0,hang:-1};const len=beam(c,meta,k)||beam(c,meta,k,14,60000,6);
+  if(open){const c=N.clone(s);c.p={x:s.OX+3,y:m.Y,z:m.B+1,f:0,hang:-1};const len=beam(c,meta,k)||beam(c,meta,k,14,60000,6)||astar(c,meta,k,300000);
    if(!len){bad++;console.log(`Round ${r+1} floor ${k+1}: NOT solvable from the middle`);return}
    for(let x=0;x<7;x++){const c2=N.clone(s);c2.p={x:s.OX+x,y:m.Y,z:m.B+1,f:0,hang:-1};if(!walkTo(c2,s.OX+3,m.Y)){bad++;console.log(`Round ${r+1} floor ${k+1}: column ${x} can't walk to the middle`)}}
    const narrow=[];for(let a=0;a<=4;a++){const c3=N.clone(s);c3.p={x:s.OX+a+1,y:m.Y,z:m.B+1,f:0,hang:-1};if(narrowOk(c3,meta,k,a,f.h<=5?150000:60000))narrow.push(`${a+1}-${a+3}`)}

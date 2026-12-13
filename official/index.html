@@ -2414,8 +2414,8 @@ const NC_ROUNDS=[NC_FLOORS,[
  [".......",".......",".......",".......",".......",".......",".......","BCBB...","RRRBCBB"],
  [".......",".......",".......",".......",".......",".......",".......","BRBCB..","RRRRRBR"]]},
 {d:9,h:5,L:[
- [".......",".......",".......",".......",".......",".......",".......","BBBBRRR","BRRRRBR"],
- [".......",".......",".......",".......",".......",".......",".......","BBRR.BR","BRCRCRB"],
+ [".......",".......",".......",".......",".......",".......",".......","RBBBRRR","BRRRRBR"],
+ [".......",".......",".......",".......",".......",".......",".......","BBRR.BR","BRCRCRC"],
  [".......",".......",".......",".......",".......",".......",".......","BBRCRRB","BRBRRBR"],
  [".......",".......",".......",".......",".......",".......",".......","RR..R.B","RRRRRBB"],
  [".......",".......",".......",".......",".......",".......",".......","CCC..R.","BBBCCBB"]]}],[
@@ -2549,7 +2549,7 @@ function ncPlayerXY(p){if(p.hang<0)return{x:p.x*NBW+NBW/2,y:-p.z*NFH-p.y*NTH-NTH
 const NC_INT=[['maybe','L',0,0],['priya','L',1,1],['jin','L',-1,2],['marco','R',0,3],['chad','R',1,4],['ellie','R',-1,5]];
 const NC_RNAME=['PROBATION','PERFORMANCE REVIEW','THE FINAL RUNG'];
 const NC_RATE=[0,.045,.035];
-const NC_FRATE=[[],[.045,.045,.045,.045],[.02,.024,.012]];
+const NC_FRATE=[[],[.045,.045,.025,.022],[.02,.024,.012]];
 function ncRate(n,f){return(NC_FRATE[n]&&NC_FRATE[n][f])||NC_RATE[n]}
 const NC_LAST={ellie:'My lanyard—',jin:'No no no— AAAH—',chad:'MOVE! MOVE! MO—',priya:null,marco:'Hey, after this, do you want to—'};
 function ncLaneNodes(ti){const s=NCL.s,x=s.TC[ti],out=[],starts=[];

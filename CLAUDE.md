@@ -75,13 +75,15 @@ Camera faces the wall like Catherine (behind the intern, wall rises away). Real-
 - **Probation only:** a background check detects when you've made the floor impossible; Rico stops you, explains why, and resets for free.
 - Walls stay flush unless a gap has a purpose. No pieces that don't serve the route.
 - **Wall shape (Rounds 2–3): a flat wall with a big open floor in front** (Jacob's "pyramid" idea). Don't build walls that step back into the depth, and don't make walls thicker: the player pulls archives *outward* onto the open floor and builds a pyramid of steps up to the top. Front row: mostly archives, some cabinets and racks as obstacles; back row: bolted cabinets (they stop archive chains, so the back stays full height for the exit). Open floor: Round 2 six to seven rows, Round 3 eight to eleven rows. Heights: Probation short tutorial (4 floors), Performance Review 5 high (4 floors), The Final Rung 8, 9 and 11 high (3 floors), one continuous wall each. Dead ends are fine; that's what resets are for.
-- Shredder rate: Round 2 .045; Round 3 per floor .02 / .024 / .012 (`NC_FRATE`, set from how long each floor takes); +.006 per death (+.008 extra for Ellie).
+- Shredder rate (`NC_FRATE`, per floor): Round 2 .045 / .045 / .025 / .022; Round 3 .02 / .024 / .012; +.006 per death (+.008 extra for Ellie).
+- **Three-player test:** `node tools/player_test.js 2` (or 3) times a pro, an intermediate and an amateur player against the shredder on each floor. Target: the intermediate player survives with at least ~40% to spare, and the amateur survives on a second try. Jacob found the shredder too fast when the intermediate only just made it.
 - Floors live in `NC_FLOORS` (Probation) and `NC_ROUNDS` (all three rounds) as layer strings: `C` cabinet, `R` server rack (fixed), `B` archive drawer, `.` empty. (Cheap desks were removed.)
 
 **After any change to climb rules or floors:**
 ```
 python3 tools/extract_engine.py
-node tools/check_floors.js
+node tools/check_floors.js      # add a round number (0, 1, 2) to check one round
+node tools/player_test.js       # shredder timing for pro / intermediate / amateur
 ```
 Every floor must be solvable from any column you can arrive at.
 
